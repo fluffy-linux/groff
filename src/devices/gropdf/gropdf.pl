@@ -1694,7 +1694,7 @@ sub do_x
 		    }
 		}
 	    }
-	    elsif (lc($xprm[1]) eq 'pdfpic')
+	    elsif (lc($xprm[1]) eq 'pdfpic' or lc($xprm[1]) eq 'inline')
 	    {
 		my $fil=$xprm[2];
 		my $flag=uc($xprm[3]||'-L');
@@ -1819,10 +1819,11 @@ sub do_x
 
 		    }
 
-		    $ypos+=$hgt;
+		    $ypos+=$hgt if lc($xprm[1]) eq 'pdfpic';
 		    $stream.="q $xscale 0 0 $yscale ".PutXY($xpos,$ypos)." cm";
 		    $stream.=" 0 1 -1 0 0 0 cm" if $rot;
 		    $stream.=" /$incfil{$fil}->[0] Do Q\n";
+		    $ypos-=$hgt if lc($xprm[1]) eq 'pdfpic';
 		}
 	    }
 	    elsif (lc($xprm[1]) eq 'xrev')

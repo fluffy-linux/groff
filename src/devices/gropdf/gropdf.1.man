@@ -1443,11 +1443,10 @@ It defaults to 1.
 .
 .
 .TP
-.BI ".pdfpic " "file alignment width height line-length"
-.TQ
-.\" XXX: For consistency, this device extension command should be "pic".
-.\" --GBR
 .BI "\[rs]X\[aq]pdf: pdfpic " file\~\c
+.IB "alignment width height line-length" \[aq]
+.TQ
+.BI "\[rs]X\[aq]pdf: inline " file\~\c
 .IB "alignment width height line-length" \[aq]
 Place an image from file
 .I file
@@ -1515,6 +1514,21 @@ for a description of the
 macro,
 which provides a convenient high-level interface for inclusion of
 various graphic file formats.
+.
+.
+.IP
+Using
+.I "pdf: pdfpic"
+the top of the image will align with the text base-line, but using
+.I "pdf: inline"
+the bottom of the image is placed on the base-line, (this is the
+same as
+.I "ps: import"
+with
+.MR grops @MAN1EXT@ ).
+Neither of these
+.B \[rs]X
+commands add vertical space.
 .
 .
 .TP
