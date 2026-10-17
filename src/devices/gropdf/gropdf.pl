@@ -1696,7 +1696,7 @@ sub do_x
 	    }
 	    elsif (lc($xprm[1]) eq 'pdfpic' or lc($xprm[1]) eq 'inline')
 	    {
-		my $fil=$xprm[2];
+		my $fil=URIName($xprm[2]);
 		my $flag=uc($xprm[3]||'-L');
 		my $wid=GetPoints($xprm[4])||-1;
 		my $hgt=GetPoints($xprm[5]||-1);

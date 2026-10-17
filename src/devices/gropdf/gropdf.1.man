@@ -1454,9 +1454,11 @@ of desired
 .I width
 and
 .I height
-(if
-.I height
+(if either of them
 is missing or zero then it is scaled proportionally).
+If
+.I file
+contains non-latin1 characters remember to run preconv.
 .
 If
 .I alignment
