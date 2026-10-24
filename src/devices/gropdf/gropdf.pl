@@ -1630,71 +1630,7 @@ sub do_x
 	}
 	elsif (lc($xprm[0]) eq 'pdf:')
 	{
-	    if (lc($xprm[1]) eq 'import')
-	    {
-		my $fil=$xprm[2];
-		my $llx=$xprm[3];
-		my $lly=$xprm[4];
-		my $urx=$xprm[5];
-		my $ury=$xprm[6];
-		my $wid=GetPoints($xprm[7]);
-		my $hgt=GetPoints($xprm[8])||-1;
-		my $mat=[1,0,0,1,0,0];
-
-		if (!exists($incfil{$fil}))
-		{
-		    if ($fil=~m/\.pdf$/)
-		    {
-			$incfil{$fil}=LoadPDF($fil,$mat,$wid,$hgt,"import");
-		    }
-		    elsif ($fil=~m/\.swf$/)
-		    {
-			my $xscale=$wid/($urx-$llx+1);
-			my $yscale=($hgt<=0)?$xscale:($hgt/($ury-$lly+1));
-			$hgt=($ury-$lly+1)*$yscale;
-
-			if ($rot)
-			{
-			    $mat->[3]=$xscale;
-			    $mat->[0]=$yscale;
-			}
-			else
-			{
-			    $mat->[0]=$xscale;
-			    $mat->[3]=$yscale;
-			}
-
-			$incfil{$fil}=LoadSWF($fil,[$llx,$lly,$urx,$ury],$mat);
-		    }
-		    else
-		    {
-			Warn("unrecognized 'import' file type '$fil'");
-			return undef;
-		    }
-		}
-
-		if (defined($incfil{$fil}))
-		{
-		    IsGraphic();
-		    if ($fil=~m/\.pdf$/)
-		    {
-			my $bbox=$incfil{$fil}->[1];
-			my $xscale=d3($wid/($bbox->[2]-$bbox->[0]+1));
-			my $yscale=d3(($hgt<=0)?$xscale:($hgt/($bbox->[3]-$bbox->[1]+1)));
-			$wid=($bbox->[2]-$bbox->[0])*$xscale;
-			$hgt=($bbox->[3]-$bbox->[1])*$yscale;
-			$ypos+=$hgt;
-			$stream.="q $xscale 0 0 $yscale ".PutXY($xpos,$ypos)." cm";
-			$stream.=" 0 1 -1 0 0 0 cm" if $rot;
-			$stream.=" /$incfil{$fil}->[0] Do Q\n";
-		    }
-		    elsif ($fil=~m/\.swf$/)
-		    {
-			$stream.=PutXY($xpos,$ypos)." m /$incfil{$fil} Do\n";
-		    }
-		}
-	    }
-	    elsif (lc($xprm[1]) eq 'pdfpic' or lc($xprm[1]) eq 'inline')
+	    if (lc($xprm[1]) eq 'pdfpic' or lc($xprm[1]) eq 'inline')
 	    {
 		my $fil=URIName($xprm[2]);
 		my $flag=uc($xprm[3]||'-L');
