@@ -1171,9 +1171,9 @@ sub ToPoints
     {
 	return int($num*72/2.54);
     }
-    elsif ($unit eq 'm')	# millimetres
+    elsif ($unit eq 'm')	# ems
     {
-	return int($num*72/25.4);
+	return $num*$cftsz;
     }
     elsif ($unit eq 'p')
     {
@@ -1181,7 +1181,7 @@ sub ToPoints
     }
     elsif ($unit eq 'P')
     {
-	return($num*6);
+	return($num*12);
     }
     elsif ($unit eq 'z')
     {
@@ -2356,7 +2356,7 @@ sub GetPoints
 {
     my $val=shift;
 
-    $val=ToPoints($1,$2) if ($val and $val=~m/(-?[\d.]+)([cipnz])/);
+    $val=ToPoints($1,$2) if ($val and $val=~m/(-?[\d.]+)([cipPmz])/);
 
     return $val;
 }
