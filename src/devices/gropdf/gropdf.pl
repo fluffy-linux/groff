@@ -1630,7 +1630,89 @@ sub do_x
 	}
 	elsif (lc($xprm[0]) eq 'pdf:')
 	{
-	    if (lc($xprm[1]) eq 'pdfpic' or lc($xprm[1]) eq 'inline')
+	    if (lc($xprm[1]) eq 'put')
+	    {
+		my $fil=URIName($xprm[2]);
+		my $marg=0;
+		my ($X,$Y,$wid,$hgt)=(0,0,0,0);
+		if (lc($xprm[3]) eq 'page')
+		{
+		    $X='page';
+		    $marg=defined($xprm[4])?GetPoints($xprm[4]):0;
+		}
+		else
+		{
+		    $X=GetPoints($xprm[3])||0;
+		    $Y=GetPoints($xprm[4])||0;
+		    $wid=GetPoints($xprm[5])||0;
+		    $hgt=GetPoints($xprm[6])||0;
+		    Warn("width and height parameters to 'pdf: import $fil' must be present and can't be zero'") if (1*$wid*$hgt)==0;
+		}
+
+		my $mat=[1,0,0,1,0,0];
+
+		my ($imgtype,$info,$image,$FDnm)=(LoadImage($fil,$wid,$hgt));
+
+		if (defined($incfil{$fil}))
+		{
+		    IsGraphic();
+		    my $bbox=$incfil{$fil}->[1];
+		    $imgtype=$incfil{$fil}->[2];
+		    Warn("Failed to extract width x height for '$FDnm'"),return if !defined($bbox->[2]) or !defined($bbox->[3]);
+		    if ($X eq 'page')
+		    {
+			$X=$marg;
+			$Y=$marg;
+			$wid=$mediabox[2]-$mediabox[0]-2*$marg;
+			$hgt=$mediabox[3]-$mediabox[1]-2*$marg;
+			if ($rot)
+			{
+			    my $tx=$wid;
+			    $wid=$hgt;
+			    $hgt=$tx;
+			}
+		    }
+		    else
+		    {
+			$wid=($bbox->[2]-$bbox->[0]) if $wid == 0 and $hgt == 0;
+		    }
+		    if ($hgt > 0)
+		    {
+			$Y+=$hgt;
+		    }
+
+		    $hgt=abs($hgt);
+		    $wid=($bbox->[2]-$bbox->[0]) if $wid == 0 and $hgt == 0;
+		    my $xscale=d3($wid/($bbox->[2]-$bbox->[0]));
+		    my $yscale=d3($hgt/($bbox->[3]-$bbox->[1]));
+		    if ($rot)
+		    {
+			my $tx=$xscale;
+			$xscale=$yscale;
+			$yscale=$tx;
+		    }
+
+		    if ($imgtype ne 'PDF')
+		    {
+			if ($rot)
+			{
+			    $xscale*=$bbox->[3];
+			    $yscale*=$bbox->[2];
+			}
+			else
+			{
+			    $xscale*=$bbox->[2];
+			    $yscale*=$bbox->[3];
+			}
+
+		    }
+
+		    $stream.="q $xscale 0 0 $yscale ".PutXY($X,$Y)." cm";
+		    $stream.=" 0 1 -1 0 0 0 cm" if $rot;
+		    $stream.=" /$incfil{$fil}->[0] Do Q\n";
+		}
+	    }
+	    elsif (lc($xprm[1]) eq 'pdfpic' or lc($xprm[1]) eq 'inline')
 	    {
 		my $fil=URIName($xprm[2]);
 		my $flag=uc($xprm[3]||'-L');
@@ -1638,83 +1720,8 @@ sub do_x
 		my $hgt=GetPoints($xprm[5]||-1);
 		my $ll=GetPoints($xprm[6]||0);
 		my $mat=[1,0,0,1,0,0];
-		my $imgtype='PDF';
-		my $info;
-		my $image;
 
-		my ($FD,$FDnm)=OpenInc($fil);
-
-		if (!defined($FD))
-		{
-		    Warn("failed to open image file '$FDnm'");
-		    return;
-		}
-
-		if (!exists($incfil{$fil}))
-		{
-		    if ($gotexif and $FDnm!~m/\.pdf$/i)
-		    {
-			binmode $FD;
-
-			$image = Image::Magick->new;
-			my $x = $image->Read(file => $FD);
-			Warn("Image '$FDnm': $x"), return if "$x";
-			$imgtype=$image->Get('magick');
-			$info->{ImageWidth}=$image->Get('width');
-			$info->{ImageHeight}=$image->Get('height');
-			$info->{ColorComponents}=
-			    ($image->Get('colorspace') eq 'Gray')?1:3;
-		    }
-		    else
-		    {
-			my $dim=`( identify $FDnm 2>/dev/null || file $FDnm )`;
-			if ($dim=~m/(?:[,=A-Z]|JP2) (\d+)\s*x\s*(\d+)/)
-			{
-			    $info->{ImageWidth}=$1;
-			    $info->{ImageHeight}=$2;
-			}
-			elsif ($dim=~m/height=(\d+).+width=(\d+)/)
-			{
-			    $info->{ImageWidth}=$2;
-			    $info->{ImageHeight}=$1;
-			}
-
-			if ($dim=~m/JPEG \d+x|JFIF/)
-			{
-			    $imgtype='JPEG';
-			    $info->{ColorComponents}=3;
-
-			    if ($dim=~m/Gray|components 1/)
-			    {
-				$info->{ColorComponents}=1;
-			    }
-			}
-			elsif ($dim=~m/JP2 \d+x/)
-			{
-			    $imgtype='JP2';
-			}
-		    }
-
-		    if ($imgtype eq 'PDF')
-		    {
-			$incfil{$fil}=LoadPDF($FD,$FDnm,$mat,$wid,$hgt,"pdfpic");
-		    }
-		    elsif ($imgtype eq 'JPEG')
-		    {
-			$incfil{$fil}=LoadJPEG($FD,$FDnm,$info);
-		    }
-		    elsif ($imgtype eq 'JP2')
-		    {
-			$incfil{$fil}=LoadJP2($FD,$FDnm,$info);
-		    }
-		    else
-		    {
-			$incfil{$fil}=LoadMagick($image,$FDnm,$info);
-		    }
-
-		    return if !defined($incfil{$fil});
-		    $incfil{$fil}->[2]=$imgtype;
-		}
+		my ($imgtype,$info,$image,$FDnm)=(LoadImage($fil,$wid,$hgt));
 
 		if (defined($incfil{$fil}))
 		{
@@ -2039,6 +2046,100 @@ sub do_x
 	    }
 	}
     }
+}
+
+sub LoadImage
+{
+    my $fil=shift;
+    my $wid=shift;
+    my $hgt=shift;
+    my $mat=[1,0,0,1,0,0];
+    my $imgtype='PDF';
+    my $info;
+    my $image;
+    my ($FD,$FDnm)=OpenInc($fil);
+
+    if (!defined($FD))
+    {
+	Warn("failed to open image file '$FDnm'");
+	return;
+    }
+
+    if (!exists($incfil{$fil}))
+    {
+	if ($gotexif and $FDnm!~m/\.pdf$/i)
+	{
+	    binmode $FD;
+
+	    $image = Image::Magick->new;
+	    my $x = $image->Read(file => $FD);
+	    Warn("Image '$FDnm': $x"), return if "$x";
+	    $imgtype=$image->Get('magick');
+	    $info->{ImageWidth}=$image->Get('width');
+	    $info->{ImageHeight}=$image->Get('height');
+	    $info->{ColorComponents}=
+	    ($image->Get('colorspace') eq 'Gray')?1:3;
+	    $info->{matte}=$image->Get('matte');
+	}
+	else
+	{
+	    my $dim=`( identify '$FDnm' 2>/dev/null || file '$FDnm')`;
+	    if ($dim=~m/(?:[,=A-Z]|JP2) (\d+)\s*x\s*(\d+)/)
+	    {
+		$info->{ImageWidth}=$1;
+		$info->{ImageHeight}=$2;
+	    }
+	    elsif ($dim=~m/height=(\d+).+width=(\d+)/)
+	    {
+		$info->{ImageWidth}=$2;
+		$info->{ImageHeight}=$1;
+	    }
+
+	    if ($dim=~m/JPEG \d+x|JFIF/)
+	    {
+		$imgtype='JPEG';
+		$info->{ColorComponents}=3;
+
+		if ($dim=~m/Gray|components 1/)
+		{
+		    $info->{ColorComponents}=1;
+		}
+	    }
+	    elsif ($dim=~m/(?:JP2|J2K|J2C) \d+x/)
+	    {
+		$imgtype='JP2';
+	    }
+	}
+
+	if ($imgtype eq 'PDF')
+	{
+	    $incfil{$fil}=LoadPDF($FD,$FDnm,$mat,$wid,$hgt,"pdfpic");
+	}
+	elsif ($imgtype eq 'JPEG')
+	{
+	    $incfil{$fil}=LoadJPEG($FD,$FDnm,$info);
+	}
+	elsif ($imgtype eq 'JP2' or $imgtype eq 'J2K')
+	{
+	    $incfil{$fil}=LoadJP2($FD,$FDnm,$info,$image);
+	}
+	else
+	{
+	    if ($gotexif)
+	    {
+		$incfil{$fil}=LoadMagick($image,$FDnm,$info);
+	    }
+	    else
+	    {
+		Warn("'$FDnm' cannot be embedded in the pdf until perlmagick is installed (only pdf, jpg and jp2 files can be embedded without it)");
+	    }
+	}
+
+	return if !defined($incfil{$fil});
+	$incfil{$fil}->[2]=$imgtype;
+    }
+
+    return($imgtype,$info,$image,$FDnm);
 }
 
 sub URIName
