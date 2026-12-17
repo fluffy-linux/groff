@@ -1,5 +1,13 @@
 2026-12-17  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/env.h (class environment) [DEBUGGING]: Declare
+	`dump_troff_state()` member function only if preprocessor symbol
+	defined.
+	* src/roff/troff/env.cpp (environment::dump_troff_state)
+	[DEBUGGING]: Similarly for its definition.
+
+2026-12-17  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/groff/tests/leak-add-hyphenation-exception-word.sh:
 	* src/roff/groff/tests/leak-hyphenation-pattern-file-reader.sh:
 	Set `ASAN_OPTIONS` and `LSAN_OPTIONS` environment variables

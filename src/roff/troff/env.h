@@ -393,7 +393,9 @@ public:
 			      bool /* was_right_aligned */,
 			      int /* fill */);
   void construct_new_line_state(node *n);
+#if defined(DEBUGGING)
   void dump_troff_state();
+#endif
   void dump_pending_nodes();
 
   friend void title_length();

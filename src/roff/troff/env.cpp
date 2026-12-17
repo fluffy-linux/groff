@@ -2610,6 +2610,7 @@ node *environment::make_tag(const char *nm, int i)
   return new transparent_dummy_node;
 }
 
+#if defined(DEBUGGING)
 void environment::dump_troff_state()
 {
 #define SPACES "                                            "
@@ -2632,6 +2633,7 @@ void environment::dump_troff_state()
   fflush(stderr);
 #undef SPACES
 }
+#endif
 
 void environment::dump_pending_nodes()
 {
