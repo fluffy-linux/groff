@@ -1,3 +1,12 @@
+2026-12-17  John Marshall <john@jmarshall.id.au>
+
+	* m.tmac (VL, BVL): Use `ie` request, not `if`, when an if-else
+	control structure is meant.
+
+	Fixes <https://savannah.gnu.org/bugs/?68782>.  [Problem
+	introduced by me in commit 9cfe8d43a1, 8 September (itself a fix
+	for Savannah #68667). --GBR]
+
 2026-12-17  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	Regression-test Savannah #69076.

@@ -2756,7 +2756,7 @@ exceeds depth of nested lists (\\n[li*lvl])
 \\*[debug@dump-args]\\
 .if \\n[.$]>3 .@warning \\$0: ignoring excess arguments
 .ie \\n[.$]=1     .LB \\n[Pi] 0\\$2 0 0
-.el .if \\n[.$]<3 .LB 0\\$1   0\\$2 0 0
+.el .ie \\n[.$]<3 .LB 0\\$1   0\\$2 0 0
 .el               .LB 0\\$1   0\\$2 0 0 \& 0 1
 ..
 .\" `BVL` always breaks after the tag, so the mark cannot overset.
@@ -2765,7 +2765,7 @@ exceeds depth of nested lists (\\n[li*lvl])
 \\*[debug@dump-args]\\
 .if \\n[.$]>3 .@warning \\$0: ignoring excess arguments
 .ie \\n[.$]=1     .LB \\n[Pi] 0\\$2 0 -1
-.el .if \\n[.$]<3 .LB 0\\$1   0\\$2 0 -1
+.el .ie \\n[.$]<3 .LB 0\\$1   0\\$2 0 -1
 .el               .LB 0\\$1   0\\$2 0 -1 \& 0 1
 ..
 .\" List types `BL` and `DL` use bullets and em dashes, respectively, as
