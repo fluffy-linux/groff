@@ -125,27 +125,7 @@ static int charset_encoding = CHARSET_MIXED;/* The character set may be plain AS
  * of CHARSET_MIXED?
  */
 
-/*
- *  start with a few favorites
- */
-
 static void stop () {}
-
-static int min (int a, int b)
-{
-  if (a < b)
-    return a;
-  else
-    return b;
-}
-
-static int max (int a, int b)
-{
-  if (a > b)
-    return a;
-  else
-    return b;
-}
 
 /*
  *  is_intersection - returns true if range a1..a2 intersects with
@@ -371,7 +351,6 @@ struct style {
 			    int /* no */,
 			    color /* c */);
   int          operator == (const style & /* s */) const;
-  int          operator != (const style & /* s */) const;
 };
 
 style::style()
@@ -391,11 +370,6 @@ int style::operator==(const style &s) const
 	  && (height == s.height)
 	  && (slant == s.slant)
 	  && (col == s.col));
-}
-
-int style::operator!=(const style &s) const
-{
-  return !(*this == s);
 }
 
 class char_buffer {
@@ -514,8 +488,6 @@ public:
   int  is_tab              (void);
   int  is_tab0             (void);
   int  is_ta               (void);
-  int  is_tab_ts           (void);
-  int  is_tab_te           (void);
   int  is_nf               (void);
   int  is_fi               (void);
   int  is_eo_h             (void);
@@ -888,26 +860,6 @@ int text_glob::is_col (void)
 }
 
 /*
- *  is_tab_ts - returns true if glob contains the tag .tab_ts
- */
-
-// TODO: boolify
-int text_glob::is_tab_ts (void)
-{
-  return is_tag && (strcmp(text_string, "devtag:.tab-ts") == 0);
-}
-
-/*
- *  is_tab_te - returns true if glob contains the tag .tab_te
- */
-
-// TODO: boolify
-int text_glob::is_tab_te (void)
-{
-  return is_tag && (strcmp(text_string, "devtag:.tab-te") == 0);
-}
-
-/*
  *  is_ta - returns true if glob contains the tag .ta
  */
 
@@ -1052,17 +1004,8 @@ struct element_list {
 		 int /* min_horizontal */,
 		 int /* max_vertical */,
 		 int /* max_horizontal */);
-  element_list  ();
   ~element_list ();
 };
-
-element_list::element_list ()
-  : right(0 /* nullptr */), left(0 /* nullptr */),
-    datum(0 /* nullptr */), lineno(0),
-    minv(-1), minh(-1),
-    maxv(-1), maxh(-1)
-{
-}
 
 /*
  *  element_list - create a list element assigning the datum and region
@@ -1104,11 +1047,9 @@ public:
   int                   is_equal_to_tail    (void);
   int                   is_equal_to_head    (void);
   void                  start_from_head     (void);
-  void                  start_from_tail     (void);
   void                  insert              (text_glob * /* in */);
   void                  move_to             (text_glob * /* in */);
   text_glob            *move_right_get_data (void);
-  text_glob            *move_left_get_data  (void);
   text_glob            *get_data            (void);
 private:
   element_list *head;
@@ -1265,15 +1206,6 @@ void list::start_from_head (void)
 }
 
 /*
- *  start_from_tail - assigns ptr to the tail.
- */
-
-void list::start_from_tail (void)
-{
-  ptr = tail;
-}
-
-/*
  *  is_empty - returns true if the list has no elements.
  */
 
@@ -1339,20 +1271,6 @@ text_glob* list::move_right_get_data (void)
 {
   ptr = ptr->right;
   if (ptr == head)
-    return 0;
-  else
-    return ptr->datum;
-}
-
-/*
- *  move_left_get_data - returns the datum referenced via ptr and moves
- *                       ptr right.
- */
-
-text_glob* list::move_left_get_data (void)
-{
-  ptr = ptr->left;
-  if (ptr == tail)
     return 0;
   else
     return ptr->datum;
@@ -1430,13 +1348,6 @@ public:
 			       int /* max_vertical */,
 			       int /* max_horizontal */,
 			       int /* is_tag */); // TODO: boolify?
-  void        add_line        (style * /* s */,
-			       int /* line_number */,
-			       int /* x1 */,
-			       int /* y1 */,
-			       int /* x2 */,
-			       int /* y2 */,
-			       int /* thickness */);
   void        insert_tag      (const string & /* str */);
   void        dump_page       (void);   // debugging method
 
@@ -1525,33 +1436,6 @@ void page::add_tag (style *s, const string &str,
 
     glyphs.add(g, line_number, min_vertical, min_horizontal,
 			       max_vertical, max_horizontal);
-  }
-}
-
-/*
- *  add_line - adds the <line> primitive providing that y1==y2
- */
-
-void page::add_line (style *s,
-		     int line_number,
-		     int x_1, int y_1, int x_2, int y_2,
-		     int thickness)
-{
-  if (y_1 == y_2) {
-    text_glob *g = 0 /* nullptr */;
-    try {
-      g = new text_glob();
-    }
-    catch (const std::bad_alloc &exc) {
-      fatal("cannot allocate storage for text_glob object");
-    }
-    g->text_glob_line(s,
-		      min(y_1, y_2), min(x_1, x_2),
-		      max(y_1, y_2), max(x_1, x_2),
-		      thickness);
-    glyphs.add(g, line_number,
-	       min(y_1, y_2), min(x_1, x_2),
-	       max(y_1, y_2), max(x_1, x_2));
   }
 }
 

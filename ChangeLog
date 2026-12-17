@@ -1,5 +1,25 @@
 2026-12-17  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grohtml/post-html.cpp
+	(struct style): Drop declaration of `operator!=()`.
+	(class text_glob): Drop declarations of `is_tab_ts()` and
+	`is_tab_te()`.
+	(struct element_list): Drop declaration of zero-argument
+	constructor.
+	(class list): Drop declarations of `start_from_tail()` and
+	`move_left_get_data()`.
+	(class page): Drop declaration of `add_line()`.
+
+	(list::move_left_get_data)
+	(min, max, style::operator!=, text_glob::is_tab_ts)
+	(text_glob::is_tab_te)
+	(element_list::element_list <0 arguments>)
+	(list::start_from_tail)
+	(list::move_left_get_data)
+	(page::add_line): Drop unreachable functions.
+
+2026-12-17  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/env.h (class environment) [DEBUGGING]: Declare
 	`dump_troff_state()` member function only if preprocessor symbol
 	defined.
