@@ -40,6 +40,9 @@ then
     exit 77 # skip
 fi
 
+export ASAN_OPTIONS=detect_leaks=1
+export LSAN_OPTIONS=suppressions="$artifacts_dir"/groff.lsan
+
 # LLVM developers assert that "LSan on Android is broken"; their
 # disablement of it breaks our LSan-based tests.  We detect this
 # sabotage by seeing if a groff executable thought to be leak-free
@@ -51,9 +54,6 @@ then
     echo "LeakSanitizer not supported; skipping" >&2
     exit 77 # skip
 fi
-
-export ASAN_OPTIONS=detect_leaks=1
-export LSAN_OPTIONS=suppressions="$artifacts_dir"/groff.lsan
 
 input='.
 .hw tab-le

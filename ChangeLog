@@ -1,3 +1,11 @@
+2026-12-17  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/roff/groff/tests/leak-add-hyphenation-exception-word.sh:
+	* src/roff/groff/tests/leak-hyphenation-pattern-file-reader.sh:
+	Set `ASAN_OPTIONS` and `LSAN_OPTIONS` environment variables
+	_before_ running `addftinfo` to (try to) smoke out a
+	LeakSanitizer-hostile toolchain and/or runtime.
+
 2026-12-22  Deri James  <deri@chuzzlewit.myzen.co.uk>
 
 	[pdfmom]: Find directory for temporary files.
