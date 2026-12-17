@@ -305,7 +305,7 @@
 	compare variable of pointer type to ISO C++98 null pointer
 	literal, instead of punning it down to a Boolean.
 
-2026-12-03  zhuofeng <zhuofeng85@gmail.com>
+2026-12-03  Zhuo Feng <zhuofeng85@gmail.com>
 
 	[groff,libgroff]: Handle unset PATH without crashing.  Fix a
 	segmentation fault when PATH is not set in the environment and
@@ -319,7 +319,7 @@
 	setenv(3).
 
 	Fixes <https://savannah.gnu.org/bugs/?69039>.  [Thanks to
-	zhuofeng for the report.  Problem introduced by me in commit
+	Feng for the report.  Problem introduced by me in commit
 	0ec2feb8b0, 15 March.  --GBR]
 
 2026-12-14  G. Branden Robinson <g.branden.robinson@gmail.com>
