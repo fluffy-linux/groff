@@ -66,6 +66,7 @@ EXTRA_DIST += \
   contrib/mm/mmroff.pl
 
 mm_TESTS = \
+  contrib/mm/tests/BVL-VL-work-when-called-with-third-argument.sh \
   contrib/mm/tests/Captc-string-translates.sh \
   contrib/mm/tests/GETST-works.sh \
   contrib/mm/tests/IA-IE-WA-WE-allow-escape-sequences.sh \

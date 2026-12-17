@@ -1,3 +1,11 @@
+2026-12-17  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	Regression-test Savannah #69076.
+
+	* tests/BVL-VL-work-when-called-with-third-argument.sh: New
+	file; do it.
+	* mm.am: Update `mm_TESTS` to run test.
+
 2026-10-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	* mmroff.pl (autopsy): If the wait status of the groff command
