@@ -1608,8 +1608,6 @@ static table *process_data(table_input &in, format *f, options *opt)
 		  if (c == '\n')
 		    in.unget(c);
 		  input_entry += '\0';
-		  error("excess table entry '%1' discarded",
-			input_entry.contents());
 		  if (c == '\n')
 		    (void)in.get();
 		}

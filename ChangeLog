@@ -1,3 +1,9 @@
+2026-12-18  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/preproc/tbl/main.cpp (process_data): Discard duplicative
+	error diagnostic.  We already throw a warning that gives more
+	information earlier in this function.
+
 2026-12-17  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	* src/devices/grohtml/post-html.cpp
