@@ -78,7 +78,8 @@ int table_input::get()
   if (len != 0) {
     unsigned char c = unget_stack[len - 1];
     unget_stack.set_length(len - 1);
-    if (c == '\n')
+    // We need the following to handle continued input lines correctly.
+    if ('\n' == c)
       current_lineno++;
     return c;
   }
