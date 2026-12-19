@@ -2757,7 +2757,7 @@ exceeds depth of nested lists (\\n[li*lvl])
 .if \\n[.$]>3 .@warning \\$0: ignoring excess arguments
 .ie \\n[.$]=1     .LB \\n[Pi] 0\\$2 0 0
 .el .ie \\n[.$]<3 .LB 0\\$1   0\\$2 0 0
-.el               .LB 0\\$1   0\\$2 0 0 \& 0 1
+.    el           .LB 0\\$1   0\\$2 0 0 \& 0 1
 ..
 .\" `BVL` always breaks after the tag, so the mark cannot overset.
 .\" TODO: Refactor like `ML` to call `LB` in only one place.
@@ -2766,7 +2766,7 @@ exceeds depth of nested lists (\\n[li*lvl])
 .if \\n[.$]>3 .@warning \\$0: ignoring excess arguments
 .ie \\n[.$]=1     .LB \\n[Pi] 0\\$2 0 -1
 .el .ie \\n[.$]<3 .LB 0\\$1   0\\$2 0 -1
-.el               .LB 0\\$1   0\\$2 0 -1 \& 0 1
+.    el           .LB 0\\$1   0\\$2 0 -1 \& 0 1
 ..
 .\" List types `BL` and `DL` use bullets and em dashes, respectively, as
 .\" the item marks, and use register `Pi` to determine text indentation.
