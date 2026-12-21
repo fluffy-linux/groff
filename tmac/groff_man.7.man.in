@@ -3813,7 +3813,7 @@ appeared in 3BSD (1980).
 .
 .\" per https://archive.org/details/\
 .\" bitsavers_attunixSysalRelease3Jun80_33886798
-Unix System\~III (1980) introduced
+System\~III (1980) introduced
 .BR P .
 .\" ...and de-documented LP.
 .
@@ -3830,7 +3830,7 @@ PWB/Unix 2.0 (1980) added the
 .B Tm
 string,
 subsequently incorporated into
-Unix System\~V (1983).
+System\~V (1983).
 .
 4BSD (1980) added
 .\" undocumented VS and VE macros to mark regions with 12-point box
@@ -3864,7 +3864,7 @@ and
 SunOS\~4.0 (1988) added
 .BR SB .
 .
-Unix System\~V Release\~4 (1989) incorporated the
+System\~V Release\~4 (1989) incorporated the
 .\" It's unclear, and may be ill-defined, when SVr4 was "released", as
 .\" it seems to have been progressively rolled out to various licensees
 .\" over time--even if social media tech bros claim to have innovated
@@ -4142,7 +4142,7 @@ Use only integer multiples of unit \[lq]n\[rq] on terminals
 for consistent indentation.
 .
 (origin:
-Unix System\~III,
+System\~III,
 1980)
 .\" present, but not documented, in Seventh Edition Unix, 1979.
 .
@@ -4154,7 +4154,7 @@ the default is 80n on terminals
 and 6.5i on typesetters.
 .
 (origin:
-Unix System\~III,
+System\~III,
 1980)
 .\" present, but not documented, in Seventh Edition Unix, 1979.
 .
