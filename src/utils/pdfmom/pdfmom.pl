@@ -48,7 +48,8 @@ if ($0=~m/pdf(\w+)$/)
 my $RT_SEP='@RT_SEP@';
 
 $ENV{PATH}=$ENV{GROFF_BIN_PATH}.$RT_SEP.$ENV{PATH} if exists($ENV{GROFF_BIN_PATH});
-$ENV{TMPDIR}=$ENV{GROFF_TMPDIR} if exists($ENV{GROFF_TMPDIR});
+my $TMPDIR=exists($ENV{TMPDIR})?$ENV{TMPDIR}:'/tmp';
+$TMPDIR=$ENV{GROFF_TMPDIR} if exists($ENV{GROFF_TMPDIR});
 $groff=$ENV{GROFF_COMMAND} if exists ($ENV{GROFF_COMMAND});
 
 (undef,undef,my $prog)=File::Spec->splitpath($0);
@@ -186,7 +187,7 @@ my $cmdstring=' '.join(' ',@cmd).' ';
 
 if ($readstdin)
 {
-    my ($fh,$tmpfn)=tempfile('pdfmom-XXXXX', UNLINK=>1);
+    my ($fh,$tmpfn)=tempfile("$TMPDIR/pdfmom-XXXXX", UNLINK=>1);
 
     while (<STDIN>)
     {
