@@ -474,6 +474,7 @@ sub usage
 " [-I inclusion-directory]" .
 " [-p paper-format]" .
 " [--pdfver {1.4|1.7}]" .
+" [--jp2 quality[:s]]" .
 " [-u [cmap-file]]" .
 " [-y foundry] [file ...]\n" .
 "usage: $prog {-v | --version}\n" .
@@ -500,6 +501,7 @@ my $stats=0;
 my $unicodemap;
 my $options=7;
 my $PDFver=1.7;
+my $jp2='';
 my @idirs;
 
 my $alloc=-1;
@@ -520,6 +522,7 @@ if (!GetOptions('F=s' => \@fdlist, 'I=s' => \@idirs, 'l' => \$frot,
     'p=s' => \$fpsz, 'd!' => \$debug, 'help' => \$want_help, 'pdfver=f' => \$PDFver,
     'v' => \$version, 'version' => \$version,
     'f=s' => \$options, 'format-options=s' => \$options,
+    'jp2=s' => \$jp2,
     'e' => \$embedall, 'y=s' => \$Foundry, 's' => \$stats, 'W' => \$warnexit,
     'u:s' => \$unicodemap))
 {
@@ -2121,13 +2124,22 @@ sub LoadImage
 	}
 	elsif ($imgtype eq 'JP2' or $imgtype eq 'J2K')
 	{
+	    Warn("Invalid JP2 flag value ($jp2) for '$FDnm', '100:s' used instead"), $jp2='100:s' if $jp2!~m/^\d*(?::s)?$/;
 	    $incfil{$fil}=LoadJP2($FD,$FDnm,$info,$image);
 	}
 	else
 	{
 	    if ($gotexif)
 	    {
-		$incfil{$fil}=LoadMagick($image,$FDnm,$info);
+		if ($jp2)
+		{
+		    Warn("Invalid JP2 flag value ($jp2) for '$FDnm', '100:s' used instead"), $jp2='100:s' if $jp2!~m/^\d*(?::s)?$/;
+		    $incfil{$fil}=LoadMagickJP2($image,$FDnm,$info);
+		}
+		else
+		{
+		    $incfil{$fil}=LoadMagick($image,$FDnm,$info);
+		}
 	    }
 	    else
 	    {
@@ -2512,6 +2524,7 @@ sub OpenInc
 	}
     }
 
+    Die("Unable to open '$fn'");
     return(undef,$fn);
 }
 
@@ -2753,7 +2766,11 @@ sub LoadJP2
     my $JP=shift;
     my $JPnm=shift;
     my $info=shift;
+    my $image=shift;
     my $BBox=[0,0,$info->{ImageWidth},$info->{ImageHeight}];
+    my ($rate,$smask)=split(':',$jp2);
+    my $alpha;
+    $smask='' if !defined($smask);
 
     local $/=undef;
 
@@ -2762,10 +2779,34 @@ sub LoadJP2
     my $strm=<$JP>;
     close($JP);
 
+    if (defined($image) and lc($smask) eq 's' and $image->Get('matte'))
+    {
+	$alpha=$image->Clone();
+	$alpha->Separate(channel => 'Alpha');
+	my $v=$alpha->Get('version');
+	$v=$1 if $v=~m/^ImageMagick (\d+\.\d+)/;
+	$alpha->Negate(channel => 'All') if $v < 7;
+	$alpha->Set(magick => 'gray');
+    }
+
     my $xobj=++$objct;
     my $xonm="XO$xobj";
-    $pages->{'Resources'}->{'XObject'}->{$xonm}=BuildObj($xobj,{'Type' => '/XObject', 'Width' => $BBox->[2], 'Height' => $BBox->[3],  'Subtype' => '/Image', 'Length' => length($strm), 'SMaskInData' => 1, 'Filter' => '/JPXDecode'});
+    $pages->{'Resources'}->{'XObject'}->{$xonm}=BuildObj($xobj,{'Type' => '/XObject', 'Width' => $BBox->[2], 'Height' => $BBox->[3],  'Subtype' => '/Image', 'Length' => length($strm), 'Filter' => '/JPXDecode'});
+
     $obj[$xobj]->{STREAM}=$strm;
+
+    if ($alpha)
+    {
+	$alpha->Set(depth => 8);
+	my @blobs = $alpha->ImageToBlob();
+	$obj[$xobj]->{DATA}->{SMask}=BuildObj(++$objct,{'Type' => '/XObject', 'Width' => $BBox->[2], 'Height' => $BBox->[3], 'ColorSpace' => '/DeviceGray', 'BitsPerComponent' => 8, 'Subtype' => '/Image', 'Length' => length($blobs[0])});
+	$obj[$objct]->{STREAM}=$blobs[0];
+    }
+    else
+    {
+	$obj[$xobj]->{DATA}->{'SMaskInData'} = 1 if exists($info->{'matte'}) and $info->{'matte'};
+    }
+
     return([$xonm,$BBox]);
 }
 
@@ -2819,7 +2860,7 @@ sub LoadMagick
 	return;
     }
 
-    $pages->{'Resources'}->{'XObject'}->{$xonm}=BuildObj($xobj,{'Type' => '/XObject', 'Width' => $BBox->[2], 'Height' => $BBox->[3], 'ColorSpace' => $cs, 'BitsPerComponent' => $BPC, 'Subtype' => '/Image', 'Interpolate' => 'false', 'Length' => length($blobs[0])});
+    $pages->{'Resources'}->{'XObject'}->{$xonm}=BuildObj($xobj,{'Type' => '/XObject', 'Width' => $BBox->[2], 'Height' => $BBox->[3], 'ColorSpace' => $cs, 'BitsPerComponent' => $BPC,  'Subtype' => '/Image', 'Interpolate' => 'false', 'Length' => length($blobs[0])});
     $obj[$xobj]->{STREAM}=$blobs[0];
 
     if ($alpha)
@@ -2830,6 +2871,52 @@ sub LoadMagick
 	@blobs = $alpha->ImageToBlob();
 	$obj[$xobj]->{DATA}->{SMask}=BuildObj(++$objct,{'Type' => '/XObject', 'Width' => $BBox->[2], 'Height' => $BBox->[3], 'ColorSpace' => '/DeviceGray', 'BitsPerComponent' => $BPC, 'Subtype' => '/Image', 'Length' => length($blobs[0])});
 	$obj[$objct]->{STREAM}=$blobs[0];
+    }
+
+    return([$xonm,$BBox]);
+}
+
+sub LoadMagickJP2
+{
+    my $image=shift;
+    my $JPnm=shift;
+    my $info=shift;
+    my ($rate,$smask)=split(':',$jp2);
+    my $BBox=[0,0,$info->{ImageWidth},$info->{ImageHeight}];
+    my $alpha;
+    $smask='' if !defined($smask);
+
+    $image->Set(magick => 'JP2');
+    $image->Set('quality' => $rate) if $rate;
+    my $jp2_blob=$image->ImageToBlob();
+
+    if (lc($smask) eq 's' and $image->Get('matte'))
+    {
+	$alpha=$image->Clone();
+	$alpha->Separate(channel => 'Alpha');
+	my $v=$alpha->Get('version');
+	$v=$1 if $v=~m/^ImageMagick (\d+\.\d+)/;
+	$alpha->Negate(channel => 'All') if $v < 7;
+	$alpha->Set(magick => 'gray');
+    }
+
+    my $xobj=++$objct;
+    my $xonm="XO$xobj";
+    $pages->{'Resources'}->{'XObject'}->{$xonm}=BuildObj($xobj,{'Type' => '/XObject', 'Width' => $BBox->[2], 'Height' => $BBox->[3],  'Subtype' => '/Image', 'Length' => length($jp2_blob), 'Filter' => '/JPXDecode'});
+
+    $obj[$xobj]->{STREAM}=$jp2_blob;
+
+    if ($alpha)
+    {
+	$alpha->Set(depth => 8);
+	my $BPC=8;
+	my (@blobs) = $alpha->ImageToBlob();
+	$obj[$xobj]->{DATA}->{SMask}=BuildObj(++$objct,{'Type' => '/XObject', 'Width' => $BBox->[2], 'Height' => $BBox->[3], 'ColorSpace' => '/DeviceGray', 'BitsPerComponent' => $BPC, 'Subtype' => '/Image', 'Length' => length($blobs[0])});
+	$obj[$objct]->{STREAM}=$blobs[0];
+    }
+    else
+    {
+	$obj[$xobj]->{DATA}->{'SMaskInData'} = 1 if exists($info->{'matte'}) and $info->{'matte'};
     }
 
     return([$xonm,$BBox]);
