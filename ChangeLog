@@ -1,3 +1,87 @@
+2026-12-22  Deri James  <deri@chuzzlewit.myzen.co.uk>
+
+	pdfmom: Find directory for temporary files.
+
+	* src/utils/pdfmom/pdfmom.pl:  Use same rules for
+	locating a directory to save temporary files as groff.
+
+	Fixes <https://savannah.gnu.org/bugs/?68793> Thanks to Branden
+	and Dave for useful suggestions.
+
+2026-12-22  Deri James  <deri@chuzzlewit.myzen.co.uk>
+
+	[gropdf] Introduce new --jp2 flag.
+
+	* src/devices/gropdf/gropdf.pl (init): New flag '--jp2'.
+	(LoadImage): Validate flag.
+	(LoadJP2): Work around poppler bug if ':s' in --jp2.
+	(LoadMagickJP2): New, to embed a non-native format image
+	(pdf, jpg, jp2) as a JPEG2000 image if --jp2 given.
+
+	* src/devices/gropdf/gropdf.1.man: Document it.
+
+	Fixes <https://savannah.gnu.org/bugs/index.php?69108>
+
+2026-12-22  Deri James  <deri@chuzzlewit.myzen.co.uk>
+
+	[gropdf] make \*[PDFLB] work with .pdfinfo again.
+
+	* src/devices/gropdf/gropdf.pl (Clean): Allow \012 token for
+	line breaks.
+
+	Fixes <https://savannah.gnu.org/bugs/index.php?69106>.
+
+2026-10-24  Deri James  <deri@chuzzlewit.myzen.co.uk>
+
+	[gropdf] New device command 'pdf: put'.
+
+	* src/devices/gropdf/gropdf.pl (do_x): Add code for 'pdf: put.
+	(LoadImage) New. Common code for 'pdf: pdfpic' and 'pdf: put'
+
+	Continue fix for <https://savannah.gnu.org/bugs/index.php?68826>.
+
+2026-10-24  Deri James  <deri@chuzzlewit.myzen.co.uk>
+
+	[gropdf] Remove undocumented code.
+
+	* src/devices/gropdf/gropdf.pl (do_x): Remove code for 'import'.
+
+	Start fix for <https://savannah.gnu.org/bugs/index.php?68826>.
+
+2026-10-24  Deri James  <deri@chuzzlewit.myzen.co.uk>
+
+	[gropdf]: Fix errors in units conversion to points.
+
+	* src/devices/gropdf/gropdf.pl (ToPoints): Do correct conversion
+	for 'm' (ems) and 'P' picas.
+	(GetPoints): correct list of units accepted.
+
+	Fix for <https://savannah.gnu.org/bugs/index.php?68828>.
+
+2026-10-17  Deri James  <deri@chuzzlewit.myzen.co.uk>
+
+	[gropdf]: Introduce \X'pdf: inline ...'.
+
+	* src/devices/gropdf/gropdf.pl (do_x): Takes identical parameters
+	to \X'pdf: pdfpic ...' but sits image on the text baseline rather
+	than hang from it. The same as grops 'import'.
+
+	* src/devices/gropdf/gropdf.1.man: document it.
+
+	Fixes <https://savannah.gnu.org/bugs/index.php?68781>.
+
+2026-10-17  Deri James  <deri@chuzzlewit.myzen.co.uk>
+
+	[gropdf]: Allow non ascii characters in image filenames
+
+	* src/devices/gropdf/gropdf.pl (do_x): Allow \[uXXXX] characters
+	to be passed in image filenames.
+
+	* src/devices/gropdf/gropdf.1.man: document it.
+
+	Fixes <https://savannah.gnu.org/bugs/index.php?68789>. Thanks to
+	G. Branden Robinson for the suggestion.
+
 2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	[troff]: Improve parity of `ce` and `rj` handling, particularly
