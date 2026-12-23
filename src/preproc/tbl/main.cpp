@@ -1205,8 +1205,25 @@ static format *process_format(table_input &in, options *opt,
       case '|':
 	if (is_first_row)
 	  opt->flags |= table::HAS_TOP_VRULE;
-	c = in.get();
-	vrule_count++;
+	while ('|' == c) {
+	  vrule_count++;
+	  c = in.get();
+	  while ((' ' == c) || ('\t' == c))
+	    c = in.get();
+	}
+	// If the row description ended with a newline, work around how
+	// `table_input::get()` already incremented the line counter we
+	// report.
+	if ('\n' == c)
+	  current_lineno--;
+	if (vrule_count > 2) {
+	  vrule_count = 2;
+	  warning("ignoring excess vertical lines"
+		  " after column descriptor");
+	}
+	// Put it back.
+	if ('\n' == c)
+	  current_lineno++;
 	break;
       case ' ':
       case '\t':
@@ -1220,10 +1237,6 @@ static format *process_format(table_input &in, options *opt,
 	break;
       }
     } while (is_valid_modifier_sequence);
-    if (vrule_count > 2) {
-      vrule_count = 2;
-      warning("ignoring excess vertical lines after column descriptor");
-    }
     list->vrule += vrule_count;
     if (c == '\n' || c == ',') {
       vrule_count = 0;
