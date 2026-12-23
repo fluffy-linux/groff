@@ -221,7 +221,7 @@
 	* src/roff/troff/mtsm.cpp (mtsm::inherit): Copy the top of the
 	mini-troff state machine ("MTSM") stack by reference, not by
 	value, so that we can effectively mutate it.  We need this so
-	that we don't wrongly preserve a detected explicit `br` request
+	that we don't wrongly propagate a detected explicit `br` request
 	to subsequent non-explicit breaks inside a diversion.
 
 	Fixes <https://savannah.gnu.org/bugs/?69053> (1/2).  Problem
