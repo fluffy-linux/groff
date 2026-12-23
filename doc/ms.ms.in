@@ -45,7 +45,7 @@
 .ds FR 1
 .nr TC-MARGIN \w'00' \" expect 2-digit page numbers at most
 .ds header-title Using \f[I]groff\f[] with the \f[I]ms\f[] macros\"
-.ds date July 2026\"
+.ds date December 2026\"
 .ND \*[date]
 .ds CH \" empty
 .ie t \{\
@@ -2915,15 +2915,12 @@ lf(CR) lx.
 String	Description
 _
 \[rs]**	T{
-Place an
-.I "automatic number,"
-an automatically updated numeric footnote mark,
-in the text.
+When interpolated,
+place an automatically maintained numeric footnote mark in the text,
+add it to a queue,
+and increment it by 1.
 .
-Each time this string is interpolated,
-the number it produces increments by one.
-.
-Automatic numbers start at 1.
+Such numbers start at 1.
 .
 This is a Berkeley extension.
 T}
@@ -2957,17 +2954,17 @@ hook
 is called with any supplied
 .I mark
 argument,
-which is then also placed at the beginning of the footnote text.
+which it then prefixes to the footnote text.
 .
 If
 .I mark
 is omitted,
-the next pending automatic number enqueued by interpolation of the
+the next footnote number enqueued by interpolation of the
 .CW *
-string is used,
-and if none exists,
-nothing is prefixed.
-.
+string is used as the prefix;
+if this queue is empty,
+.I ms
+prefixes nothing.
 T}
 _
 \&.FE	End footnote text.
@@ -2975,8 +2972,8 @@ _
 .
 .
 .PP
-You may not desire automatically numbered footnotes in spite of their
-convenience.
+You might not desire automatically maintained footnote marks
+in spite of their convenience.
 .
 You can indicate a footnote with a symbol or other text by specifying
 its mark at the appropriate place
@@ -3052,8 +3049,8 @@ or arbitrary user-specified text.
 .
 .PP
 Footnotes can be safely used within keeps and displays,
-but you should avoid using automatically numbered footnotes within
-floating keeps.
+but you should avoid using automatically maintained footnote marks
+within floating keeps.
 .
 You can place a second
 .CW \[rs]**
@@ -3101,14 +3098,16 @@ are GNU extensions.
 .PP
 The
 .CW FF
-register controls the formatting of automatically numbered footnote
-paragraphs,
+register
+configures the format
+of automatically maintained numeric footnote marks,
 and those for which
 .CW FS
 is given a
 .I mark
 argument,
-at the bottom of a column or page as follows.
+at the bottom of a column or page
+as follows.
 .
 This is a Berkeley extension.
 .
@@ -3120,16 +3119,23 @@ lf(CR) lx .
 \f[CB]FF\f[] value	Description
 _
 0	T{
-Set an automatic number as a superscript
+Set the footnote mark,
+whether automatically maintained
+or specified as the
+.I mark
+argument to
+.BR FS ,
+as a superscript
 (on typesetters)
 or surrounded by square brackets
 (on terminals).
 .
-The footnote paragraph is indented as with
+.I "groff ms"
+indents the footnote paragraph as with
 .CW PP
 if there is an
 .CW FS
-argument or an automatic number,
+argument or an automatically maintained number,
 and as with
 .CW LP
 otherwise.
@@ -3142,7 +3148,7 @@ As
 but set
 .I mark
 as regular text,
-and follow an automatic number with a period.
+and follow an automatically maintained number with a period.
 T}
 2	T{
 As
@@ -4486,9 +4492,9 @@ it does.
 .
 .
 .PP
-AT&T
+Berkeley
 .I ms
-doesn't support use of automatically numbered footnote marks
+doesn't automatically maintain numbered footnote marks
 .CW \[rs]** "" (
 or
 .CW \[rs][*] )

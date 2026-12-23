@@ -3673,26 +3673,33 @@ Default: 2@dmn{n}.
 @endDefmpreg
 
 @Defmpreg {FF, ms}
-Defines the format of automatically numbered footnotes,
-and those for which the @code{FS} request is given a
+Configures the format
+of automatically maintained numeric footnote marks,
+and those for which the
+@code{FS}
+request is given a
 @var{mark}
 argument,
 at the bottom of a column or page.
 This is a Berkeley extension.
 @table @code
 @item 0
-Set an automatic
-number@footnote{defined in
-@ref{ms Footnotes}}
+Set the footnote mark,
+whether automatically maintained
+or specified as the
+@var{mark}
+argument to
+@code{FS},
 as a superscript
 (on typesetters)
 or surrounded by square brackets
 (on terminals).
-The footnote paragraph is indented as with
+@code{groff} @file{ms}
+indents the footnote paragraph as with
 @code{PP}
 if there is an
 @code{FS}
-argument or an automatic number,
+argument or automatically maintained number,
 and as with
 @code{LP}
 otherwise.
@@ -3704,7 +3711,7 @@ As
 but set
 @var{mark}
 as regular text,
-and follow an automatic number with a period.
+and follow an automatically maintained number with a period.
 
 @item 2
 As
@@ -5024,12 +5031,11 @@ a symbol such as a dagger,
 or arbitrary user-specified text.
 
 @Defmpstr {*, ms}
-Place an
-@dfn{automatic number},
-an automatically generated numeric footnote mark,
-in the text.
-Each time this string is interpolated,
-the number it produces increments by one.  Automatic numbers start at 1.
+When interpolated,
+place an automatically maintained numeric footnote mark in the text,
+add it to a queue,
+and increment it by 1.
+Such numbers start at 1.
 This is a Berkeley extension.
 @endDefesc
 
@@ -5049,19 +5055,20 @@ calls
 @code{FS-MARK}
 with any supplied
 @var{mark} argument,
-which is then also placed at the beginning of the footnote text.
+which it then prefixes to the footnote text.
 If
 @var{mark}
 is omitted,
-the next pending automatic number enqueued by interpolation of the
+the next footnote number enqueued by interpolation of the
 @code{*}
-string is used,
-and if none exists,
-nothing is prefixed.
+string is used as the prefix;
+if this queue is empty,
+@file{ms}
+prefixes nothing.
 @endDefmac
 
-You may not desire automatically numbered footnotes in spite of their
-convenience.
+You might not desire automatically maintained footnote marks
+in spite of their convenience.
 You can indicate a footnote with a symbol or other text by specifying
 its mark at the appropriate place
 (for example,
@@ -5096,7 +5103,7 @@ By default, this macro has an empty definition.
 @cindex footnotes, and displays [@file{ms}]
 @cindex displays, and footnotes [@file{ms}]
 Footnotes can be safely used within keeps and displays,
-but you avoid using automatically numbered footnotes
+but you should avoid using automatically maintained footnote marks
 within floating keeps.
 You can place a second
 @code{\**}
@@ -5139,12 +5146,8 @@ are GNU extensions.
 
 The
 @code{FF}
-register controls the formatting of automatically numbered footnote
-paragraphs,
-and those for which
-@code{FS} is given a
-@var{mark}
-argument,
+register controls the formatting of footnote paragraphs bearing a mark
+(whether explicit or automatically maintained);
 @xref{ms Document Control Settings}.
 
 The default footnote line length is 11/12ths of the normal line length
@@ -5733,9 +5736,9 @@ In
 it does.
 
 @item
-@acronym{AT&T}
+Berkeley
 @file{ms}
-doesn't support use of automatically numbered footnote marks
+doesn't automatically maintain numbered footnote marks
 (@samp{\**}
 or
 @samp{\*[*]})
