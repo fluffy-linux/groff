@@ -1,5 +1,10 @@
 2026-12-23  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/preproc/tbl/main.cpp (process_data): Declare local
+	variable `ln` closer to point of use.
+
+2026-12-23  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/preproc/tbl/main.cpp (process_format): Report correct
 	input line number when a format specification includes an
 	overlong sequence of vertical line/rule column classifiers.

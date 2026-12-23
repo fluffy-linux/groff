@@ -1482,9 +1482,6 @@ static table *process_data(table_input &in, format *f, options *opt)
 	bool seen_row_comment = false;
 	for (;;) {
 	  if (c == tab_char || c == '\n') {
-	    int ln = current_lineno;
-	    if (c == '\n')
-	      --ln;
 	    if ((opt->flags & table::NOSPACES))
 	      trim_spaces(input_entry);
 	    if (col >= ncolumns) {
@@ -1500,6 +1497,9 @@ static table *process_data(table_input &in, format *f, options *opt)
 			" column %2: \"%3\"", (current_row + 1),
 			(col + 1), input_entry.contents());
 	    }
+	    int ln = current_lineno;
+	    if (c == '\n')
+	      --ln;
 	    while (col < ncolumns
 		   && line_format[col].type == FORMAT_SPAN) {
 	      tbl->add_entry(current_row, col, "", &line_format[col],
