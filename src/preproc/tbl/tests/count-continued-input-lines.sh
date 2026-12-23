@@ -19,14 +19,12 @@
 
 groff="${abs_top_builddir:-.}/test-groff"
 
-set -e
-
 # Regression-test Savannah #62191.
 #
 # Line continuation in a row of table data should not make the input
 # line counter inaccurate.
 
-input='.this-is-line-1
+input='.
 .TS
 L.
 foo\
@@ -34,9 +32,12 @@ bar\
 baz\
 qux
 .TE
-.this-is-line-9'
+.tm .c=\n(.c
+.'
 
-output=$(printf "%s\n" "$input" | "$groff" -Tascii -t -ww -z 2>&1)
-echo "$output" | grep -q '^troff.*:9:.*this-is-line-9'
+error=$(printf '%s\n' "$input" \
+  | "$groff" -Tascii -t -ww -z 2>&1 > /dev/null)
+echo "$error"
+echo "$error" | grep -Fqx '.c=9'
 
-# vim:set ai et sw=4 ts=4 tw=72:
+# vim:set autoindent expandtab shiftwidth=4 tabstop=4 textwidth=72:
