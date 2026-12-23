@@ -19,6 +19,13 @@
 
 groff="${abs_top_builddir:-.}/test-groff"
 
+fail=
+
+wail () {
+    echo ...FAILED >&2
+    fail=YES
+}
+
 # Regression-test Savannah #69121.
 
 input='.
@@ -30,8 +37,26 @@ bar
 .TE
 .'
 
+echo "checking that report of excess vertical line column classifiers" \
+    "is correct" >&2
 error=$(printf "%s\n" "$input" | "$groff" -Tascii -t -ww -z 2>&1)
 echo "$error"
-echo "$error" | grep -q '^tbl.*:3:.*ignoring excess'
+echo "$error" | grep -q '^tbl.*:3:.*ignoring excess' || wail
+
+# Regression-test Savannah #69123.
+
+input='.
+.TS
+L.
+foo	bar
+.TE
+.'
+
+echo "checking that report of excess table entry is correct" >&2
+error=$(printf "%s\n" "$input" | "$groff" -Tascii -t -ww -z 2>&1)
+echo "$error"
+echo "$error" | grep -q '^tbl.*:4:.*ignoring excess' || wail
+
+test -z "$fail"
 
 # vim:set autoindent expandtab shiftwidth=4 tabstop=4 textwidth=72:
