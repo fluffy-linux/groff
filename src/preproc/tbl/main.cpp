@@ -1498,7 +1498,7 @@ static table *process_data(table_input &in, format *f, options *opt)
 			(col + 1), input_entry.contents());
 	    }
 	    int ln = current_lineno;
-	    if (c == '\n')
+	    if ('\n' == c)
 	      --ln;
 	    while (col < ncolumns
 		   && line_format[col].type == FORMAT_SPAN) {

@@ -1,5 +1,11 @@
 2026-12-23  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/preproc/tbl/main.cpp (process_data): Fix code style nit.
+	Arrange equality comparison to avoid inadvertent assignment to
+	lvalue.
+
+2026-12-23  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/preproc/tbl/main.cpp (process_data): Declare local
 	variable `ln` closer to point of use.
 
