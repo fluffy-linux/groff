@@ -3,7 +3,7 @@
 	* m.tmac (VL, BVL): Use `ie` request, not `if`, when an if-else
 	control structure is meant.
 
-	Fixes <https://savannah.gnu.org/bugs/?68782>.  [Problem
+	Fixes <https://savannah.gnu.org/bugs/?69076>.  [Problem
 	introduced by me in commit 9cfe8d43a1, 8 September (itself a fix
 	for Savannah #68667). --GBR]
 
