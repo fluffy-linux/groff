@@ -1,5 +1,13 @@
 2026-12-23  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/preproc/tbl/main.cpp (process_data): Report correct
+	input line number when a table row has excess entries.
+
+	Fixes <https://savannah.gnu.org/bugs/?69123>.  Problem
+	introduced by me in commit c5c95d0bf5, 1 July.
+
+2026-12-23  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	[tbl]: Regression-test Savannah #69123.
 
 	* src/preproc/tbl/tests/count-input-lines-correctly.sh: Do it.

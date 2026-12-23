@@ -1484,6 +1484,11 @@ static table *process_data(table_input &in, format *f, options *opt)
 	  if (c == tab_char || c == '\n') {
 	    if ((opt->flags & table::NOSPACES))
 	      trim_spaces(input_entry);
+	    // At the end of a table row, work around how
+	    // `table_input::get()` already incremented the line counter
+	    // we report.
+	    if ('\n' == c)
+	      current_lineno--;
 	    if (col >= ncolumns) {
 	      // 1-based indices are more familiar to non-programmers.
 	      // Those wishing to hack or debug register names used by
@@ -1497,6 +1502,9 @@ static table *process_data(table_input &in, format *f, options *opt)
 			" column %2: \"%3\"", (current_row + 1),
 			(col + 1), input_entry.contents());
 	    }
+	    // Put it back.
+	    if ('\n' == c)
+	      current_lineno++;
 	    int ln = current_lineno;
 	    if ('\n' == c)
 	      --ln;
