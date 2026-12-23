@@ -3681,11 +3681,22 @@ at the bottom of a column or page.
 This is a Berkeley extension.
 @table @code
 @item 0
-Set an automatic number@footnote{defined in @ref{ms Footnotes}} as a
-superscript (on typesetters) or surrounded by square brackets (on
-terminals).  The footnote paragraph is indented as with @code{PP} if
-there is an @code{FS} argument or an automatic number, and as with
-@code{LP} otherwise.  This is the default.
+Set an automatic
+number@footnote{defined in
+@ref{ms Footnotes}}
+as a superscript
+(on typesetters)
+or surrounded by square brackets
+(on terminals).
+The footnote paragraph is indented as with
+@code{PP}
+if there is an
+@code{FS}
+argument or an automatic number,
+and as with
+@code{LP}
+otherwise.
+This is the default.
 
 @item 1
 As
@@ -5084,17 +5095,47 @@ By default, this macro has an empty definition.
 @cindex keeps, and footnotes [@file{ms}]
 @cindex footnotes, and displays [@file{ms}]
 @cindex displays, and footnotes [@file{ms}]
-Footnotes can be safely used within keeps and displays, but you should
-avoid using automatically numbered footnotes within floating keeps.  You
-can place a second @code{\**} interpolation between a @code{\**} and its
-corresponding @code{FS} call as long as each @code{FS} call occurs
-@emph{after} the corresponding @code{\**} and occurrences of @code{FS}
-are in the same order as corresponding occurrences of @code{\**}.
+Footnotes can be safely used within keeps and displays,
+but you avoid using automatically numbered footnotes
+within floating keeps.
+You can place a second
+@code{\**}
+interpolation between a
+@code{\**}
+and its corresponding
+@code{FS}
+call as long as each
+@code{FS}
+call occurs
+@emph{after}
+the corresponding
+@code{\**}
+and occurrences of
+@code{FS}
+are in the same order as corresponding occurrences of
+@code{\**}.
 
-Footnote text is formatted as paragraphs are, using analogous
-parameters.  The registers @code{FI}, @code{FPD}, @code{FPS}, and
-@code{FVS} correspond to @code{PI}, @code{PD}, @code{PS}, and @code{CS},
-respectively; @code{FPD}, @code{FPS}, and @code{FVS} are GNU extensions.
+@code{ms}
+formats footnote text as paragraphs,
+using analogous parameters.
+The registers
+@code{FI},
+@code{FPD},
+@code{FPS},
+and
+@code{FVS}
+correspond to
+@code{PI},
+@code{PD},
+@code{PS},
+and
+@code{CS},
+respectively;
+@code{FPD},
+@code{FPS},
+and
+@code{FVS}
+are GNU extensions.
 
 The
 @code{FF}
