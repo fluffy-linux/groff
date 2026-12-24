@@ -1,5 +1,11 @@
 2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/utils/lkbib/lkbib.cpp (main)
+	* src/utils/lookbib/lookbib.cpp (main): Trivially refactor.
+	Rename local variable `count` to `match_count`.
+
+2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/libs/libbib/search.cpp: Fix code style nits.
 	(search_list::~search_list)
 	(search_list_iterator::next): Arrange equality comparison to

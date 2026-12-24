@@ -154,8 +154,8 @@ int main(int argc, char **argv)
     search_list_iterator iter(&list, line);
     const char *start;
     size_t len;
-    int count;
-    for (count = 0; iter.next(&start, &len); count++) {
+    int match_count;
+    for (match_count = 0; iter.next(&start, &len); match_count++) {
       if (fwrite(start, 1, len, stdout) != len)
 	fatal("cannot write to standard output stream: %1",
 	      strerror(errno));
@@ -166,7 +166,7 @@ int main(int argc, char **argv)
     }
     fflush(stdout);
     if (is_interactive) {
-      fprintf(stderr, "%d found\n", count);
+      fprintf(stderr, "%d found\n", match_count);
       fflush(stderr);
     }
   }
