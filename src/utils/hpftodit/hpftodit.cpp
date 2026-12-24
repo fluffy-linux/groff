@@ -792,7 +792,7 @@ static void
 output_pclweight()
 {
   require_tag(stroke_weight_tag);
-  int stroke_weight = tag_info(stroke_weight_tag).value;
+  const int stroke_weight = tag_info(stroke_weight_tag).value;
   int pcl_stroke_weight;
   if (stroke_weight < 128)
     pcl_stroke_weight = -3;

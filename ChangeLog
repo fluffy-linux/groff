@@ -1,5 +1,13 @@
 2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/utils/hpftodit/hpftodit.cpp (output_pclweight): Slightly
+	refactor.  Apply `const` qualifier to local variable
+	`stroke_weight_tag` (which simply renames a `struct` member) to
+	avoid having to reorder equality comparisons later.  (It's also
+	good code hygiene to declare `const` everything you can.)
+
+2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/utils/hpftodit/hpftodit.cpp: Fix code style nit.  Use
 	idiomatic C++98 null pointer literal instead of C's `NULL`.
 
