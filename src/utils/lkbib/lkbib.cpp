@@ -142,6 +142,7 @@ int main(int argc, char **argv)
   for (i = optind; i < argc; i++)
     total_len += strlen(argv[i]);
   total_len += argc - optind - 1 + 1; // for spaces and '\0'
+  // ISO C++ does not permit VLAs on the stack.
   char *buffer = new char[total_len];
   char *ptr = buffer;
   for (i = optind; i < argc; i++) {
