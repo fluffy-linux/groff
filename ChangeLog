@@ -1,3 +1,21 @@
+2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/libs/libbib/index.cpp: Fix code style nits.
+	(index_search_item::load)
+	(index_search_item::get_invalidity_reason)
+	(index_search_item_iterator::next)
+	(index_search_item_iterator::get_tag)
+	(index_search_item::search1)
+	(index_search_item::read_common_words_file): Arrange equality
+	comparisons to avoid inadvertent assignment to lvalue.
+	(index_search_item_iterator::get_tag): Explicitly compare
+	variable of pointer type to ISO C++98 null pointer literal,
+	instead of punning it down to a Boolean.
+	(index_search_item_iterator::get_tag): Parenthesize formally
+	complex expressions.
+	(index_search_item::munge_filename): Compare object of `const
+	char` type to character, not integer, literal.
+
 2026-12-23  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	[libbib,refer,lkbib]: Clarify diagnostic messages.

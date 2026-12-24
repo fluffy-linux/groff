@@ -215,7 +215,7 @@ bool index_search_item::load(int fd)
   }
   mtime = sb.st_mtime;
   unsigned size = unsigned(sb.st_size); // widening conversion
-  if (size == 0) {
+  if (0 == size) {
     error("index '%1' is an empty file", name);
     return false;
   }
@@ -227,7 +227,7 @@ bool index_search_item::load(int fd)
   }
   else {
     addr = buffer = (char *)malloc(size);
-    if (buffer == 0 /* nullptr */) {
+    if (0 /* nullptr */ == buffer) {
       error("cannot allocate memory to process index file '%1'", name);
       return false;
     }
@@ -235,7 +235,7 @@ bool index_search_item::load(int fd)
     int bytes_to_read = size;
     while (bytes_to_read > 0) {
       int nread = read(fd, ptr, bytes_to_read);
-      if (nread == 0) {
+      if (0 == nread) {
 	error("unexpected end-of-file while reading index '%1'", name);
 	return false;
       }
@@ -282,7 +282,7 @@ bool index_search_item::load(int fd)
 
 const char *index_search_item::get_invalidity_reason()
 {
-  if (tags == 0)
+  if (0 /* nullptr */ == tags)
     return "not loaded";
   if ((header.lists_size > 0) && (lists[header.lists_size - 1] >= 0))
     return "last list element not negative";
@@ -337,7 +337,8 @@ search_item_iterator *index_search_item::make_search_item_iterator(
 
 search_item *make_index_search_item(const char *filename, int fid)
 {
-  char *index_filename = new char[strlen(filename) + sizeof(INDEX_SUFFIX)];
+  char *index_filename
+    = new char[strlen(filename) + sizeof(INDEX_SUFFIX)];
   strcpy(index_filename, filename);
   strcat(index_filename, INDEX_SUFFIX);
   int fd = open(index_filename, O_RDONLY | O_BINARY);
@@ -406,7 +407,7 @@ int index_search_item_iterator::next(const linear_searcher &,
     next_out_of_date_file = indx->out_of_date_files;
   }
   while (next_out_of_date_file) {
-    if (out_of_date_files_iter == 0)
+    if (0 /* nullptr */ == out_of_date_files_iter)
       out_of_date_files_iter
 	= next_out_of_date_file->make_search_item_iterator(query);
     if (out_of_date_files_iter->next(searcher, pp, lenp, ridp))
@@ -429,7 +430,8 @@ int index_search_item_iterator::get_tag(int tagno,
     return 0;
   }
   tag *tp = indx->tags + tagno;
-  const char *filename = indx->munge_filename(indx->pool + tp->filename_index);
+  const char *filename
+    = indx->munge_filename(indx->pool + tp->filename_index);
   int fd = open(filename, O_RDONLY | O_BINARY);
   if (fd < 0) {
     error("cannot open file '%1': %2", filename, strerror(errno));
@@ -450,19 +452,19 @@ int index_search_item_iterator::get_tag(int tagno,
   }
   int res = 0;
   FILE *fp = fdopen(fd, FOPEN_RB);
-  if (!fp) {
+  if (0 /* nullptr */ == fp) {
     error("cannot open file '%1' by descriptor: %2", filename,
 	  strerror(errno));
     close(fd);
     return 0;
   }
-  if (tp->start != 0 && fseek(fp, long(tp->start), 0) < 0)
+  if ((tp->start != 0) && (fseek(fp, long(tp->start), 0) < 0))
     error("cannot seek within file '%1': %2",
 	  filename, strerror(errno));
   else {
     int length = tp->length;
-    int err = 0;
-    if (length == 0) {
+    int err = 0; // TODO: boolify
+    if (0 == length) {
       if (fstat(fileno(fp), &sb) < 0) {
 	error("cannot get status of file '%1': %2", filename,
 	      strerror(errno));
@@ -516,7 +518,7 @@ const char *index_search_item::munge_filename(const char *filename)
   if (IS_ABSOLUTE(filename))
     return filename;
   const char *cwd = pool;
-  int need_slash = (cwd[0] != 0
+  int need_slash = (cwd[0] != '\0'
 		    && strchr(DIR_SEPS, strchr(cwd, '\0')[-1]) == 0);
   size_t len = strlen(cwd) + strlen(filename) + need_slash + 1;
   if (len > filename_buflen) {
@@ -563,7 +565,7 @@ const int *index_search_item::search1(const char **pp, const char *end)
       if (strlen(common_words_table[h]) == (size_t)len
 	  && memcmp(common_words_table[h], key_buffer, len) == 0)
 	return 0 /* nullptr */;
-      if (h == 0)
+      if (0 == h)
 	h = common_words_table_size;
     }
   }
@@ -668,7 +670,7 @@ void index_search_item::read_common_words_file()
     if (key_len >= header.shortest) {
       int h = hash(key_buffer, key_len) % common_words_table_size;
       while (common_words_table[h]) {
-	if (h == 0)
+	if (0 == h)
 	  h = common_words_table_size;
 	--h;
       }
