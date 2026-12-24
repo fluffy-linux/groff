@@ -153,10 +153,10 @@ int main(int argc, char **argv)
       continue;
     search_list_iterator iter(&list, line);
     const char *start;
-    int len;
+    size_t len;
     int count;
     for (count = 0; iter.next(&start, &len); count++) {
-      if (fwrite(start, 1, len, stdout) != (size_t)len)
+      if (fwrite(start, 1, len, stdout) != len)
 	fatal("cannot write to standard output stream: %1",
 	      strerror(errno));
       // Can happen for last reference in file.

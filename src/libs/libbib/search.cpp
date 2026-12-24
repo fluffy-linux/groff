@@ -98,7 +98,8 @@ search_list_iterator::~search_list_iterator()
   delete iter;
 }
 
-int search_list_iterator::next(const char **pp, int *lenp, reference_id *ridp)
+int search_list_iterator::next(const char **pp, size_t *lenp,
+			       reference_id *ridp)
 {
   while (ptr) {
     if (iter == 0)

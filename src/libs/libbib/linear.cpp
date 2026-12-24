@@ -399,7 +399,7 @@ linear_searcher::~linear_searcher()
 }
 
 int linear_searcher::search(const char *buffer, const char *bufend,
-			    const char **startp, int *lengthp) const
+			    const char **startp, size_t *lengthp) const
 {
   assert(bufend - buffer > 0);
   assert(buffer[-1] == '\n');
@@ -442,7 +442,7 @@ class linear_search_item_iterator : public search_item_iterator {
 public:
   linear_search_item_iterator(linear_search_item *, const char *query);
   ~linear_search_item_iterator();
-  int next(const linear_searcher &, const char **ptr, int *lenp,
+  int next(const linear_searcher &, const char **ptr, size_t *lenp,
 	   reference_id *ridp);
 };
 
@@ -488,7 +488,8 @@ linear_search_item_iterator::~linear_search_item_iterator()
 }
 
 int linear_search_item_iterator::next(const linear_searcher &searcher,
-				      const char **startp, int *lengthp,
+				      const char **startp,
+				      size_t *lengthp,
 				      reference_id *ridp)
 {
   const char *bufstart = lsi->fbuf.get_start();

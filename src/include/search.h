@@ -51,7 +51,7 @@ public:
 		  const char *ign, int trunc);
   ~linear_searcher();
   int search(const char *buf, const char *bufend,
-	     const char **startp, int *lengthp) const;
+	     const char **startp, size_t *lengthp) const;
 };
 
 class search_list_iterator {
@@ -63,7 +63,7 @@ class search_list_iterator {
 public:
   search_list_iterator(search_list *, const char *query);
   ~search_list_iterator();
-  int next(const char **, int *, reference_id * = 0);
+  int next(const char **, size_t *, reference_id * = 0 /* nullptr */);
 };
 
 class search_item {
@@ -83,8 +83,8 @@ class search_item_iterator {
   char shut_g_plus_plus_up;
 public:
   virtual ~search_item_iterator();
-  virtual int next(const linear_searcher &, const char **ptr, int *lenp,
-		   reference_id *) = 0;
+  virtual int next(const linear_searcher &, const char **ptr,
+		   size_t *lenp, reference_id *) = 0;
 };
 
 search_item *make_index_search_item(const char *filename, int fid);

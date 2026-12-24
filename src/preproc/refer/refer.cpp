@@ -1066,7 +1066,7 @@ static reference *find_reference(const char *query, int query_len)
   search_list_iterator iter(&database_list, str.contents());
   reference_id rid;
   const char *start;
-  int len;
+  size_t len;
   if (!iter.next(&start, &len, &rid)) {
     error("no reference matches '%1'", str.contents());
     return 0 /* nullptr */;

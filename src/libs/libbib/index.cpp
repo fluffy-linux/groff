@@ -101,12 +101,13 @@ class index_search_item_iterator : public search_item_iterator {
   int buflen;
   linear_searcher searcher;
   char *query; // to be freed with free()
-  int get_tag(int tagno, const linear_searcher &, const char **, int *,
+  int get_tag(int, const linear_searcher &, const char **, size_t *,
 	      reference_id *);
 public:
   index_search_item_iterator(index_search_item *, const char *);
   ~index_search_item_iterator();
-  int next(const linear_searcher &, const char **, int *, reference_id *);
+  int next(const linear_searcher &, const char **, size_t *,
+	   reference_id *);
 };
 
 
@@ -389,7 +390,7 @@ index_search_item_iterator::~index_search_item_iterator()
 
 // TODO: boolify
 int index_search_item_iterator::next(const linear_searcher &,
-				     const char **pp, int *lenp,
+				     const char **pp, size_t *lenp,
 				     reference_id *ridp)
 {
   if (found_list) {
@@ -420,7 +421,7 @@ int index_search_item_iterator::next(const linear_searcher &,
 // TODO: boolify
 int index_search_item_iterator::get_tag(int tagno,
 					const linear_searcher &searchr,
-					const char **pp, int *lenp,
+					const char **pp, size_t *lenp,
 					reference_id *ridp)
 {
   if (tagno < 0 || tagno >= indx->header.tags_size) {
