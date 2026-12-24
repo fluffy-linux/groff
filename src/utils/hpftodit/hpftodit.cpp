@@ -359,11 +359,11 @@ main(int argc, char **argv)
       assert(0 == "unhandled case of command-line option");
     }
 
-  if (debug_flag && argc - optind < 1) {
+  if (debug_flag && (argc - optind < 1)) {
     error("insufficient arguments");
     usage();
   }
-  else if (!debug_flag && argc - optind != 3) {
+  else if (!debug_flag && (argc - optind != 3)) {
     error("expected 3 arguments, got %1", (argc - optind));
     usage();
   }
@@ -374,7 +374,7 @@ main(int argc, char **argv)
     dump_tags(f);
   if (!debug_flag && !read_map(argv[optind + 1], tfm_type))
     exit(EXIT_FAILURE);
-  else if (debug_flag && argc - optind > 1)
+  else if (debug_flag && ((argc - optind) > 1))
     read_map(argv[optind + 1], tfm_type);
   current_filename = 0 /* nullptr */;
   current_lineno = -1;		// no line numbers
@@ -504,7 +504,7 @@ File::get_uint32()
     fatal("unexpected end of file");
   uint32 n = *ptr_++;
   for (int i = 0; i < 3; i++)
-    n += *ptr_++ << (i + 1) * 8;
+    n += *ptr_++ << ((i + 1) * 8);
   return n;
 }
 
@@ -519,7 +519,7 @@ File::get_uint32(char *orig)
   for (int i = 1; i < 4; i++) {
     v = *ptr_++;
     orig[i] = v;
-    n += v << i * 8;
+    n += v << (i * 8);
   }
   return n;
 }
@@ -535,7 +535,7 @@ read_tags(File &f)
   for (uint16 i = 0U; i < ntags; i++) {
     uint16 tag = f.get_uint16();
     entry *p;
-    if (min_tag <= tag && tag <= max_tag)
+    if ((min_tag <= tag) && (tag <= max_tag))
       p = tags + (tag - min_tag);
     else
       p = &dummy;
@@ -689,9 +689,9 @@ read_symbol_sets(File &f)
     f.seek(off1);
     uint16 kind = 0U;		// HP-GL "Kind 1" symbol set value
     unsigned int j;
-    for (j = 0; j < off2 - off1; j++) {
+    for (j = 0; j < (off2 - off1); j++) {
       unsigned char c = f.get_byte();
-      if ('0' <= c && c <= '9')		// value
+      if (('0' <= c) && (c <= '9'))		// value
 	kind = kind * 10 + (c - '0');
       else if ('A' <= c && c <= 'Z')	// terminator
 	kind = kind * 32 + (c - 64);
@@ -711,8 +711,8 @@ read_symbol_sets(File &f)
     if (j < n_symbol_sets) {
       for (int k = 0; k < 256; k++) {
 	uint16 idx = symbol_set_table[j].index[k];
-	if (idx != NO_GLYPH
-	    && char_table[idx].symbol_set == NO_SYMBOL_SET) {
+	if ((idx != NO_GLYPH)
+	    && (char_table[idx].symbol_set == NO_SYMBOL_SET)) {
 	  char_table[idx].symbol_set = symbol_set_table[j].select;
 	  char_table[idx].code = k;
 	}
@@ -733,8 +733,8 @@ read_symbol_sets(File &f)
     if (j < n_symbol_sets) {
       for (int k = 0; k < 256; k++) {
 	uint16 idx = symbol_set_table[j].index[k];
-	if (idx != NO_GLYPH
-	    && char_table[idx].symbol_set == NO_SYMBOL_SET) {
+	if ((idx != NO_GLYPH)
+	    && (char_table[idx].symbol_set == NO_SYMBOL_SET)) {
 	  char_table[idx].symbol_set = symbol_set_table[j].select;
 	  char_table[idx].code = k;
 	}
@@ -881,8 +881,8 @@ output_ligatures()
   unsigned int i;
   for (i = 0; i < nchars; i++) {
     uint16 charcode = char_table[i].charcode;
-    if (charcode < charcode_name_table_size
-	&& char_table[i].symbol_set != NO_SYMBOL_SET) {
+    if ((charcode < charcode_name_table_size)
+	&& (char_table[i].symbol_set != NO_SYMBOL_SET)) {
       for (name_list *p = charcode_name_table[charcode]; p; p = p->next)
 	for (unsigned int j = 0; j < countof(ligature_chars); j++)
 	  if (strcmp(p->name, ligature_chars[j]) == 0) {
@@ -911,10 +911,10 @@ read_and_output_kernpairs(File &f)
       uint16 i1 = f.get_uint16();
       uint16 i2 = f.get_uint16();
       int16 val = int16(f.get_uint16());
-      if (char_table[i1].symbol_set != NO_SYMBOL_SET
-	  && char_table[i2].symbol_set != NO_SYMBOL_SET
-	  && char_table[i1].charcode < charcode_name_table_size
-	  && char_table[i2].charcode < charcode_name_table_size) {
+      if ((char_table[i1].symbol_set != NO_SYMBOL_SET)
+	  && (char_table[i2].symbol_set != NO_SYMBOL_SET)
+	  && (char_table[i1].charcode < charcode_name_table_size)
+	  && (char_table[i2].charcode < charcode_name_table_size)) {
 	for (name_list *p
 	        = charcode_name_table[char_table[i1].charcode];
 	     p;
@@ -998,16 +998,16 @@ output_charset(const int tfm_type)
       // This is fairly arbitrary.  Fortunately it doesn't much matter.
       unsigned type = 0;
       if (char_table[i].ascent
-	  > int16(tag_info(lower_ascent_tag).value) * 9 / 10)
+	  > (int16(tag_info(lower_ascent_tag).value) * 9 / 10))
 	type |= 2;
       if (char_table[i].descent
-	  < int16(tag_info(lower_descent_tag).value) * 9 / 10)
+	  < (int16(tag_info(lower_descent_tag).value) * 9 / 10))
 	type |= 1;
       printf("\t%d\t%d", type,
 	     char_table[i].symbol_set*256 + char_table[i].code);
 
       if (tfm_type == UNICODE) {
-	if (charcode >= 0xE000 && charcode <= 0xF8FF)
+	if ((charcode >= 0xE000) && (charcode <= 0xF8FF))
 	  printf("\t-- HP PUA U+%04X", charcode);
 	else
 	  printf("\t-- U+%04X", charcode);
@@ -1017,20 +1017,20 @@ output_charset(const int tfm_type)
       printf(" (%3s %3d)\n",
 	     show_symset(char_table[i].symbol_set), char_table[i].code);
 
-      if (charcode < charcode_name_table_size
-	  && charcode_name_table[charcode])
+      if ((charcode < charcode_name_table_size)
+	  && (charcode_name_table[charcode]))
 	for (name_list *p = charcode_name_table[charcode]->next;
 	     p;
 	     p = p->next)
 	  printf("%s\t\"\n", p->name);
     }
     // warnings about characters in mapfile not found in TFM
-    else if (charcode < charcode_name_table_size
-	     && charcode_name_table[charcode]) {
+    else if ((charcode < charcode_name_table_size)
+	     && (charcode_name_table[charcode])) {
       char *name = charcode_name_table[charcode]->name;
       // don't warn about Unicode or unnamed glyphs
       //  that aren't in the TFM file
-      if (tfm_type == UNICODE
+      if ((tfm_type == UNICODE)
 	  && !quiet_flag
 	  && !equal(name, UNNAMED)
 	  && !is_uname(name)) {
@@ -1119,9 +1119,9 @@ dump_tags(File &f)
 	  printf(" Serif Style (%u)", tag_info(t).value);
 	  break;
 	case posture_tag:
-	  printf(" Posture (%s)", tag_info(t).value == 0
+	  printf(" Posture (%s)", (tag_info(t).value == 0)
 				  ? "Upright"
-				  : tag_info(t).value == 1
+				  : (tag_info(t).value == 1)
 				    ? "Italic"
 				    : "Alternate Italic");
 	  break;
@@ -1310,11 +1310,11 @@ dump_symbol_sets(File &f)
     uint32 off1 = f.get_uint32(); // offset to selection string
     uint32 off2 = f.get_uint32(); // offset to symbol set index array
     f.seek(off1);
-    for (uint32 j = 0U; j < off2 - off1; j++) {
+    for (uint32 j = 0U; j < (off2 - off1); j++) {
       unsigned char c = f.get_byte();
-      if ('0' <= c && c <= '9')
+      if (('0' <= c) && (c <= '9'))
 	putchar(c);
-      else if ('A' <= c && c <= 'Z')
+      else if (('A' <= c) && (c <= 'Z'))
 	printf(i < num_symbol_sets - 1 ? "%c," : "%c", c);
     }
   }
@@ -1329,8 +1329,8 @@ dump_symbols(int tfm_type)
 	 "----------------------------------\n");
   for (uint32 i = 0U; i < nchars; i++) {
     uint16 charcode = char_table[i].charcode;
-    if (charcode < charcode_name_table_size
-	&& charcode_name_table[charcode]) {
+    if ((charcode < charcode_name_table_size)
+	&& (charcode_name_table[charcode] != 0 /* nullptr */)) {
       if (char_table[i].symbol_set != NO_SYMBOL_SET) {
 	printf(tfm_type == UNICODE ? "%4d (U+%04X)   (%3s %3d)  %s"
 				   : "%4d (MSL %4d) (%3s %3d)  %s",
@@ -1382,7 +1382,7 @@ hp_msl_to_ucode_name(int msl)
     char *nonum;
     int ucode = int(strtol(ustr, &nonum, 16));
     // don't allow PUA code points as Unicode names
-    if (ucode >= 0xE000 && ucode <= 0xF8FF)
+    if ((ucode >= 0xE000) && (ucode <= 0xF8FF))
       ustr = UNNAMED;
   }
   if (!equal(ustr, UNNAMED)) {
@@ -1418,7 +1418,7 @@ unicode_to_ucode_name(int ucode)
   char codestr[sizeof "AAAABBBBCCCCDDDD"];
 
   // don't allow PUA code points as Unicode names
-  if (ucode >= 0xE000 && ucode <= 0xF8FF)
+  if ((ucode >= 0xE000) && (ucode <= 0xF8FF))
     ustr = UNNAMED;
   else {
     sprintf(codestr, "%04X", ucode);
@@ -1486,7 +1486,7 @@ read_map(const char *file, const int tfm_type)
     char *ptr = buf;
     while (csspace(*ptr))
       ptr++;
-    if (*ptr == '\0' || *ptr == '#')
+    if ((*ptr == '\0') || (*ptr == '#'))
       continue;
     ptr = strtok(ptr, " \n\t");
     if (!ptr)
@@ -1522,7 +1522,7 @@ read_map(const char *file, const int tfm_type)
     }
 
     int n = tfm_type == MSL ? msl_code : unicode;
-    if (tfm_type == UNICODE && n > 0xFFFF) {
+    if ((tfm_type == UNICODE) && (n > 0xFFFF)) {
       // greatest value supported by TFM files
       error("bad Unicode value (%1): greatest value is 0xFFFF", ptr);
       fclose(fp);
@@ -1562,7 +1562,7 @@ read_map(const char *file, const int tfm_type)
     for (int names = 1;
 	 ptr;
 	 ptr = strtok(0 /* nullptr */, " \n\t")) {
-      if (names++ > 1 && *ptr == '#')
+      if ((names++ > 1) && (*ptr == '#'))
 	break;
       charcode_name_table[n]
 	= new name_list(ptr, charcode_name_table[n]);
@@ -1587,7 +1587,7 @@ xbasename(const char *s)
       b = b1;
     sep++;
   }
-  return b ? b + 1 : s;
+  return (b ? (b + 1) : s);
 }
 
 // Local Variables:
