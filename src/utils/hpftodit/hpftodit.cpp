@@ -76,7 +76,7 @@ extern "C" const char *Version_string;
 
 static double multiplier = 3.0;	// make Agfa-based unitwidth an integer
 
-inline
+static inline
 int scale(int n)
 {
   return int(n * multiplier + 0.5);

@@ -1,5 +1,11 @@
 2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/utils/hpftodit/hpftodit.cpp (scale): Fix code style nit.
+	Update definition to mark function as `static`, as it does not
+	require external linkage.
+
+2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/utils/hpftodit/hpftodit.cpp: Assign to (and operate on)
 	variables of unsigned integral type with unsigned integer
 	literals.
