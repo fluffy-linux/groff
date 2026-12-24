@@ -1,5 +1,11 @@
 2026-12-23  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/utils/lkbib/lkbib.cpp (main): Boolify local variable
+	`search_default` and rename it to
+	`want_to_search_default_database`.
+
+2026-12-23  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/preproc/tbl/main.cpp (process_data): Report correct
 	input line number when a table row has excess entries.
 

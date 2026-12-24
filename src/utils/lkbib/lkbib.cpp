@@ -61,7 +61,7 @@ int main(int argc, char **argv)
   program_name = argv[0];
   static char stderr_buf[BUFSIZ];
   setbuf(stderr, stderr_buf);
-  int search_default = 1;
+  bool want_to_search_default_database = true;
   search_list list;
   int opt;
   static const struct option long_options[] = {
@@ -77,7 +77,7 @@ int main(int argc, char **argv)
       do_verify = true;
       break;
     case 'n':
-      search_default = 0;
+      want_to_search_default_database = false;
       break;
     case 'i':
       linear_ignore_fields = optarg;
@@ -133,7 +133,7 @@ int main(int argc, char **argv)
   char *filename = getenv("REFER");
   if (filename != 0 /* nullptr */)
     list.add_file(filename);
-  else if (search_default)
+  else if (want_to_search_default_database)
     list.add_file(DEFAULT_INDEX, 1);
   if (list.nfiles() == 0)
     fatal("no databases");
