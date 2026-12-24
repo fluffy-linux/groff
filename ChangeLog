@@ -1,5 +1,10 @@
 2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/utils/hpftodit/hpftodit.cpp: Fix code style nit.  Use
+	idiomatic C++98 null pointer literal instead of C's `NULL`.
+
+2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/utils/hpftodit/hpftodit.cpp (scale): Fix code style nit.
 	Update definition to mark function as `static`, as it does not
 	require external linkage.

@@ -246,7 +246,7 @@ char_info *char_table;
 uint32 nchars = 0U;
 
 unsigned int charcode_name_table_size = 0;
-name_list **charcode_name_table = NULL;
+name_list **charcode_name_table = 0 /* nullptr */;
 
 symbol_set *symbol_set_table;
 unsigned int n_symbol_sets;
@@ -376,10 +376,10 @@ main(int argc, char **argv)
     exit(EXIT_FAILURE);
   else if (debug_flag && argc - optind > 1)
     read_map(argv[optind + 1], tfm_type);
-  current_filename = NULL;
+  current_filename = 0 /* nullptr */;
   current_lineno = -1;		// no line numbers
   if (!debug_flag && !equal(argv[optind + 2], "-"))
-    if (freopen(argv[optind + 2], "w", stdout) == NULL)
+    if (freopen(argv[optind + 2], "w", stdout) == 0 /* nullptr */)
       fatal("cannot open '%1': %2", argv[optind + 2], strerror(errno));
   current_filename = argv[optind];
 
@@ -1376,7 +1376,7 @@ hp_msl_to_ucode_name(int msl)
   char codestr[21]; // 19 digits + possible sign + \0
   sprintf(codestr, "%d", msl);
   const char *ustr = hp_msl_to_unicode_code(codestr);
-  if (ustr == NULL)
+  if (ustr == 0 /* nullptr */)
     ustr = UNNAMED;
   else {
     char *nonum;
@@ -1504,7 +1504,7 @@ read_map(const char *file, const int tfm_type)
       return 0;
     }
 
-    ptr = strtok(NULL, " \n\t");
+    ptr = strtok(0 /* nullptr */, " \n\t");
     if (!ptr)
       continue;
     int unicode = int(strtol(ptr, &nonum, 16));
@@ -1534,7 +1534,7 @@ read_map(const char *file, const int tfm_type)
       return 0;
     }
 
-    ptr = strtok(NULL, " \n\t");
+    ptr = strtok(0 /* nullptr */, " \n\t");
     if (!ptr) {					// groff name
       error("missing name(s)");
       fclose(fp);
@@ -1555,11 +1555,13 @@ read_map(const char *file, const int tfm_type)
 	delete[] old_table;
       }
       for (size_t i = old_size; i < charcode_name_table_size; i++)
-	charcode_name_table[i] = NULL;
+	charcode_name_table[i] = 0 /* nullptr */;
     }
 
     // a '#' that isn't the first groff name begins a comment
-    for (int names = 1; ptr; ptr = strtok(NULL, " \n\t")) {
+    for (int names = 1;
+	 ptr;
+	 ptr = strtok(0 /* nullptr */, " \n\t")) {
       if (names++ > 1 && *ptr == '#')
 	break;
       charcode_name_table[n]
