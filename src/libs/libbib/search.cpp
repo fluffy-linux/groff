@@ -40,7 +40,7 @@ int linear_truncate_len = 6;
 const char *linear_ignore_fields = "XYZ";
 
 search_list::search_list()
-: list(0), niterators(0), next_fid(1)
+: list(0 /* nullptr */), niterators(0), next_fid(1)
 {
 }
 
@@ -85,7 +85,7 @@ int search_list::nfiles() const
 
 // TODO: migrate strsave() -> strdup()
 search_list_iterator::search_list_iterator(search_list *p, const char *q)
-: list(p), ptr(p->list), iter(0), query(strsave(q)),
+: list(p), ptr(p->list), iter(0 /* nullptr */), query(strsave(q)),
   searcher(q, strlen(q), linear_ignore_fields, linear_truncate_len)
 {
   list->niterators += 1;
@@ -107,7 +107,7 @@ int search_list_iterator::next(const char **pp, size_t *lenp,
     if (iter->next(searcher, pp, lenp, ridp))
       return 1;
     delete iter;
-    iter = 0;
+    iter = 0 /* nullptr */;
     ptr = ptr->next;
   }
   return 0;
@@ -115,7 +115,7 @@ int search_list_iterator::next(const char **pp, size_t *lenp,
 
 // TODO: migrate strsave() -> strdup()
 search_item::search_item(const char *nm, int fid)
-: name(strsave(nm)), filename_id(fid), next(0)
+: name(strsave(nm)), filename_id(fid), next(0 /* nullptr */)
 {
 }
 
@@ -124,6 +124,7 @@ search_item::~search_item()
   free(name);
 }
 
+// TODO: boolify
 int search_item::is_named(const char *nm) const
 {
   return strcmp(name, nm) == 0;
