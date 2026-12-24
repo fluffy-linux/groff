@@ -353,10 +353,14 @@ main(int argc, char **argv)
       assert(0 == "unhandled case of command-line option");
     }
 
-  if (debug_flag && argc - optind < 1)
+  if (debug_flag && argc - optind < 1) {
+    error("insufficient arguments");
     usage();
-  else if (!debug_flag && argc - optind != 3)
+  }
+  else if (!debug_flag && argc - optind != 3) {
+    error("expected 3 arguments, got %1", (argc - optind));
     usage();
+  }
   File f(argv[optind]);
   read_tags(f);
   int tfm_type = check_type();
@@ -379,11 +383,9 @@ main(int argc, char **argv)
   if (italic_flag)
     // convert from thousandths of an em to design units
     italic_sep = int(italic_sep * upem / 1000 + 0.5);
-
   read_char_table(f);
   if (nchars == 0)
-    fatal("no characters");
-
+    fatal("TFM file lacks character data");
   if (!debug_flag) {
     output_font_name(f);
     printf("name %s\n", xbasename(argv[optind + 2]));
@@ -443,15 +445,15 @@ File::File(const char *s)
   current_filename = s;
   struct stat sb;
   if (fstat(fd, &sb) < 0)
-    fatal("cannot stat: %1", strerror(errno));
+    fatal("cannot get file status: %1", strerror(errno));
   if (!S_ISREG(sb.st_mode))
-    fatal("not a regular file");
+    fatal("cannot use non-regular file");
   buf_ = new unsigned char[sb.st_size];
   long nread = read(fd, buf_, sb.st_size);
   if (nread < 0)
-    fatal("read error: %1", strerror(errno));
+    fatal("error reading file: %1", strerror(errno));
   if (nread != sb.st_size)
-    fatal("read unexpected number of bytes");
+    fatal("file size unexpectedly decreased");
   ptr_ = buf_;
   end_ = buf_ + sb.st_size;
 }
@@ -548,7 +550,7 @@ check_type()
     case UNICODE:
       break;
     case SYMSET:
-      fatal("cannot handle Symbol Set TFM files");
+      fatal("Symbol Set TFM files are not supported");
       break;
     default:
       fatal("unknown type tag %1", tfm_type);
@@ -564,14 +566,14 @@ check_units(File &f, const int tfm_type, double *ppi, double *upem)
   uint32 num = f.get_uint32();
   uint32 den = f.get_uint32();
   if (tfm_type == MSL && (num != 8782 || den != 1))
-    fatal("design units per em != 8782/1");
+    fatal("design units per em does not equal 8782");
   *upem = double(num) / den;
   require_tag(inches_per_point_tag);
   f.seek(tag_info(inches_per_point_tag).value);
   num = f.get_uint32();
   den = f.get_uint32();
   if (tfm_type == MSL && (num != 100 || den != 7231))
-    fatal("inches per point not 100/7231");
+    fatal("inches per point does not equal 100/7231");
   *ppi = double(den) / num;
 }
 
@@ -1445,7 +1447,7 @@ read_map(const char *file, const int tfm_type)
   errno = 0;
   FILE *fp = fopen(file, "r");
   if (!fp) {
-    error("can't open '%1': %2", file, strerror(errno));
+    error("cannot open file '%1': %2", file, strerror(errno));
     return 0;
   }
   current_filename = file;

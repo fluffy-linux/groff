@@ -1,5 +1,17 @@
 2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/utils/hpftodit/hpftodit.cpp: Add and clarify diagnostic
+	messages.
+	(main): When given insufficient command-line arguments, say so.
+	Clarify message when TFM file contains no character data.
+	(File::File, read_map): Recast file I/O-related error
+	diagnostics to better inform those who are not Unix nerds.
+	(check_type, check_units): Clarify wording.
+	(read_map): Say "cannot" instead of "can't".  Continues the long
+	process of fixing Savannah #66519.
+
+2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/utils/lkbib/lkbib.cpp (main): Fix memory leak.  Also
 	nullify invalidated pointer.
 
