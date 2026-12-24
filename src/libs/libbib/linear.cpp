@@ -43,7 +43,8 @@ class file_buffer {
 public:
   file_buffer();
   ~file_buffer();
-  int load(int fd, const char *filename);
+  // TODO: boolify
+  int load(int, const char *);
   const char *get_start() const;
   const char *get_end() const;
 };
@@ -85,9 +86,10 @@ class bmpattern {
   int len;
   int delta[256];
 public:
-  bmpattern(const char *pattern, int pattern_length);
+  bmpattern(const char *, int);
   ~bmpattern();
-  const char *search(const char *p, const char *end) const;
+  const char *search(const char * /* p */, const char * /* end */)
+    const;
   int length() const;
 };
 
@@ -109,7 +111,7 @@ const char *bmpattern::search(const char *buf, const char *end) const
 {
   int buflen = end - buf;
   if (len > buflen)
-    return 0;
+    return 0 /* nullptr */;
   const char *strend;
   if (buflen > len*4)
     strend = end - len*4;
@@ -141,7 +143,7 @@ const char *bmpattern::search(const char *buf, const char *end) const
     }
     k++;
   }
-  return 0;
+  return 0 /* nullptr */;
 }
 
 bmpattern::~bmpattern()
@@ -170,7 +172,7 @@ const char *linear_searcher::search_and_check(const bmpattern *key,
     if (check_match(buf, bufend, found, key->length(), &ptr, start))
       return found;
   }
-  return 0;
+  return 0 /* nullptr */;
 }
 
 static const char *skip_field(const char *end, const char *p)
@@ -208,11 +210,13 @@ static const char *find_end(const char *bufend, const char *p)
 
 int linear_searcher::check_match(const char *buf, const char *bufend,
 				 const char *match, int matchlen,
-				 const char **cont, const char **start) const
+				 const char **cont, const char **start)
+  const
 {
   *cont = match + 1;
-  // The user is required to supply only the first truncate_len characters
-  // of the key.  If truncate_len <= 0, he must supply all the key.
+  // The user is required to supply only the first truncate_len
+  // characters of the key.  If truncate_len <= 0, he must supply all
+  // the key.
   if ((truncate_len <= 0 || matchlen < truncate_len)
       && map[uchar(match[matchlen])] != '\0')
     return 0;
@@ -249,8 +253,9 @@ int linear_searcher::check_match(const char *buf, const char *bufend,
 	    || (match[-2] == '%' && match[-3] == '\n')))
       return 0;
   }
-    
+
   const char *p = match;
+  // TODO: boolify
   int had_percent = 0;
   for (;;) {
     if (*p == '\n') {
@@ -284,7 +289,7 @@ int linear_searcher::check_match(const char *buf, const char *bufend,
 }
 
 file_buffer::file_buffer()
-: buffer(0), bufend(0)
+: buffer(0 /* nullptr */), bufend(0 /* nullptr */)
 {
 }
 
@@ -295,7 +300,7 @@ file_buffer::~file_buffer()
 
 const char *file_buffer::get_start() const
 {
-  return buffer ? buffer + 4 : 0;
+  return buffer ? buffer + 4 : 0 /* nullptr */;
 }
 
 const char *file_buffer::get_end() const
@@ -303,6 +308,7 @@ const char *file_buffer::get_end() const
   return bufend;
 }
 
+// TODO: boolify
 int file_buffer::load(int fd, const char *filename)
 {
   struct stat sb;
@@ -311,11 +317,11 @@ int file_buffer::load(int fd, const char *filename)
   else if (!S_ISREG(sb.st_mode))
     error("'%1' is not a regular file", filename);
   else {
-    // We need one character extra at the beginning for an additional newline
-    // used as a sentinel.  We get 4 instead so that the read buffer will be
-    // word-aligned.  This seems to make the read slightly faster.  We also
-    // need one character at the end also for an additional newline used as a
-    // sentinel.
+    // We need one character extra at the beginning for an additional
+    // newline used as a sentinel.  We get 4 instead so that the read
+    // buffer will be word-aligned.  This seems to make the read
+    // slightly faster.  We also need one character at the end also for
+    // an additional newline used as a sentinel.
     int size = int(sb.st_size);
     buffer = new char[size + 4 + 1];
     int nread = read(fd, buffer + 4, size);
@@ -353,7 +359,7 @@ int file_buffer::load(int fd, const char *filename)
       }
     }
     delete[] buffer;
-    buffer = 0;
+    buffer = 0 /* nullptr */;
   }
   close(fd);
   return 0;
@@ -361,7 +367,8 @@ int file_buffer::load(int fd, const char *filename)
 
 linear_searcher::linear_searcher(const char *query, int query_len,
 				 const char *ign, int trunc)
-: ignore_fields(ign), truncate_len(trunc), keys(0), nkeys(0)
+: ignore_fields(ign), truncate_len(trunc), keys(0 /* nullptr */),
+  nkeys(0)
 {
   const char *query_end = query + query_len;
   int nk = 0;
@@ -387,7 +394,7 @@ linear_searcher::linear_searcher(const char *query, int query_len,
   assert(nkeys <= nk);
   if (nkeys == 0) {
     delete[] keys;
-    keys = 0;
+    keys = 0 /* nullptr */;
   }
 }
 
@@ -398,6 +405,7 @@ linear_searcher::~linear_searcher()
   delete[] keys;
 }
 
+// TODO: boolify
 int linear_searcher::search(const char *buffer, const char *bufend,
 			    const char **startp, size_t *lengthp) const
 {
@@ -429,9 +437,10 @@ int linear_searcher::search(const char *buffer, const char *bufend,
 class linear_search_item : public search_item {
   file_buffer fbuf;
 public:
-  linear_search_item(const char *filename, int fid);
+  linear_search_item(const char *, int);
   ~linear_search_item();
-  int load(int fd);
+  // TODO: boolify
+  int load(int);
   search_item_iterator *make_search_item_iterator(const char *);
   friend class linear_search_item_iterator;
 };
@@ -440,18 +449,19 @@ class linear_search_item_iterator : public search_item_iterator {
   linear_search_item *lsi;
   int pos;
 public:
-  linear_search_item_iterator(linear_search_item *, const char *query);
+  linear_search_item_iterator(linear_search_item *, const char *);
   ~linear_search_item_iterator();
-  int next(const linear_searcher &, const char **ptr, size_t *lenp,
-	   reference_id *ridp);
+  int next(const linear_searcher &, const char **, size_t *,
+	   reference_id *);
 };
 
-search_item *make_linear_search_item(int fd, const char *filename, int fid)
+search_item *make_linear_search_item(int fd, const char *filename,
+				     int fid)
 {
   linear_search_item *item = new linear_search_item(filename, fid);
   if (!item->load(fd)) {
     delete item;
-    return 0;
+    return 0 /* nullptr */;
   }
   else
     return item;
@@ -487,6 +497,7 @@ linear_search_item_iterator::~linear_search_item_iterator()
 {
 }
 
+// TODO: boolify
 int linear_search_item_iterator::next(const linear_searcher &searcher,
 				      const char **startp,
 				      size_t *lengthp,
