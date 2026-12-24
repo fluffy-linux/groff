@@ -300,7 +300,7 @@ file_buffer::~file_buffer()
 
 const char *file_buffer::get_start() const
 {
-  return buffer ? buffer + 4 : 0 /* nullptr */;
+  return (buffer ? buffer + 4 : 0 /* nullptr */);
 }
 
 const char *file_buffer::get_end() const

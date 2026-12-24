@@ -1,5 +1,10 @@
 2026-12-23  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/libs/libbib/linear.cpp (file_buffer::get_start): Fix code
+	style nit.  Parenthesize formally complex expression.
+
+2026-12-23  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	[libbib,refer,lkbib,lookbib]: Refactor for better type
 	conformance.  Modify signature of `search()` and `next()` member
 	functions of `linear_searcher`, `search_item_iterator`,
