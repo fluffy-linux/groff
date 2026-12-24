@@ -3124,7 +3124,7 @@ whether automatically maintained
 or specified as the
 .I mark
 argument to
-.BR FS ,
+.B FS ,
 as a superscript
 (on typesetters)
 or surrounded by square brackets
