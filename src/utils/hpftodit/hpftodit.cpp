@@ -62,13 +62,16 @@ extern "C" const char *Version_string;
 // only valid if is_uname(c) has returned true
 #define is_decomposed(c) strchr(c, '_')
 
+// TODO: Kill off when boolification complete.
 #define NO       0
 #define YES      1
 
+// TODO: C++11: enum class
 #define MSL      0
 #define SYMSET   1
 #define UNICODE  2
 
+// TODO: static const char[] unnamed_glyph
 #define UNNAMED "---"
 
 static double multiplier = 3.0;	// make Agfa-based unitwidth an integer
@@ -86,7 +89,7 @@ enum tag_type {
   type_tag = 400,
   copyright_tag = 401,
   comment_tag = 402,
-  charcode_tag = 403,		// MSL for Intellifont, Unicode for TrueType
+  charcode_tag = 403,	// MSL for Intellifont, Unicode for TrueType
   symbol_set_tag = 404,
   unique_identifier_tag = 405,
   inches_per_point_tag = 406,
@@ -167,7 +170,7 @@ private:
 };
 
 struct entry {
-  char present;
+  char present; // TODO: boolify
   uint16 type;
   uint32 count;
   uint32 value;
@@ -204,36 +207,36 @@ struct symbol_set {
 #define SYMBOL_SET(n, c) ((n) * 32 + ((c) - 64))
 
 uint16 text_symbol_sets[] = {
-  SYMBOL_SET(19, 'U'),		// Windows Latin 1 ("ANSI", code page 1252)
-  SYMBOL_SET(9, 'E'),		// Windows Latin 2, Code Page 1250
-  SYMBOL_SET(5, 'T'),		// Code Page 1254
-  SYMBOL_SET(7, 'J'),		// Desktop
-  SYMBOL_SET(6, 'J'),		// Microsoft Publishing
-  SYMBOL_SET(0, 'N'),		// Latin 1 (subset of 19U,
-				// so we should never get here)
-  SYMBOL_SET(2, 'N'),		// Latin 2 (subset of 9E,
-				// so we should never get here)
-  SYMBOL_SET(8, 'U'),		// HP Roman 8
-  SYMBOL_SET(10, 'J'),		// PS Standard
-  SYMBOL_SET(9, 'U'),		// Windows 3.0 "ANSI"
-  SYMBOL_SET(1, 'U'),		// U.S. Legal
+  SYMBOL_SET(19, 'U'),	// Windows Latin 1 ("ANSI", code page 1252)
+  SYMBOL_SET(9, 'E'),	// Windows Latin 2, Code Page 1250
+  SYMBOL_SET(5, 'T'),	// Code Page 1254
+  SYMBOL_SET(7, 'J'),	// Desktop
+  SYMBOL_SET(6, 'J'),	// Microsoft Publishing
+  SYMBOL_SET(0, 'N'),	// Latin 1 (subset of 19U,
+			// so we should never get here)
+  SYMBOL_SET(2, 'N'),	// Latin 2 (subset of 9E,
+			// so we should never get here)
+  SYMBOL_SET(8, 'U'),	// HP Roman 8
+  SYMBOL_SET(10, 'J'),	// PS Standard
+  SYMBOL_SET(9, 'U'),	// Windows 3.0 "ANSI"
+  SYMBOL_SET(1, 'U'),	// U.S. Legal
 
-  SYMBOL_SET(12, 'J'),		// MC Text
-  SYMBOL_SET(10, 'U'),		// PC Code Page 437
-  SYMBOL_SET(11, 'U'),		// PC Code Page 437N
-  SYMBOL_SET(17, 'U'),		// PC Code Page 852
-  SYMBOL_SET(12, 'U'),		// PC Code Page 850
-  SYMBOL_SET(9, 'T'),		// PC Code Page 437T
+  SYMBOL_SET(12, 'J'),	// MC Text
+  SYMBOL_SET(10, 'U'),	// PC Code Page 437
+  SYMBOL_SET(11, 'U'),	// PC Code Page 437N
+  SYMBOL_SET(17, 'U'),	// PC Code Page 852
+  SYMBOL_SET(12, 'U'),	// PC Code Page 850
+  SYMBOL_SET(9, 'T'),	// PC Code Page 437T
   0
 };
 
 uint16 special_symbol_sets[] = {
-  SYMBOL_SET(8, 'M'),		// Math 8
-  SYMBOL_SET(5, 'M'),		// PS Math
-  SYMBOL_SET(15, 'U'),		// Pi font
-  SYMBOL_SET(13, 'J'),		// Ventura International
-  SYMBOL_SET(19, 'M'),		// Symbol font
-  SYMBOL_SET(579, 'L'),		// Wingdings
+  SYMBOL_SET(8, 'M'),	// Math 8
+  SYMBOL_SET(5, 'M'),	// PS Math
+  SYMBOL_SET(15, 'U'),	// Pi font
+  SYMBOL_SET(13, 'J'),	// Ventura International
+  SYMBOL_SET(19, 'M'),	// Symbol font
+  SYMBOL_SET(579, 'L'),	// Wingdings
   0
 };
 
@@ -248,12 +251,15 @@ name_list **charcode_name_table = NULL;
 symbol_set *symbol_set_table;
 unsigned int n_symbol_sets;
 
+// TODO: boolify * 3
 static int debug_flag = NO;
 static int special_flag = NO;	// not a special font
 static int italic_flag = NO;	// don't add italic correction
 static int italic_sep;
+// TODO: boolify * 2
 static int all_flag = NO;	// don't include glyphs not in mapfile
-static int quiet_flag = NO;	// don't suppress warnings about symbols not found
+static int quiet_flag = NO;	// don't suppress warnings regarding
+				// symbols not found
 
 static char *hp_msl_to_ucode_name(int);
 static char *unicode_to_ucode_name(int);
@@ -325,7 +331,7 @@ main(int argc, char **argv)
       italic_sep = atoi(optarg);	// design units
       break;
     case 'q':
-      quiet_flag = YES;		// suppress warnings about symbols not found
+      quiet_flag = YES;
       break;
     case 'v':
       printf("GNU hpftodit (groff) version %s\n", Version_string);
@@ -498,7 +504,7 @@ File::get_uint32()
     fatal("unexpected end of file");
   uint32 n = *ptr_++;
   for (int i = 0; i < 3; i++)
-    n += *ptr_++ << (i + 1)*8;
+    n += *ptr_++ << (i + 1) * 8;
   return n;
 }
 
@@ -513,7 +519,7 @@ File::get_uint32(char *orig)
   for (int i = 1; i < 4; i++) {
     v = *ptr_++;
     orig[i] = v;
-    n += v << i*8;
+    n += v << i * 8;
   }
   return n;
 }
@@ -667,7 +673,7 @@ read_symbol_sets(File &f)
 {
   uint32 symbol_set_dir_length = tag_info(symbol_set_tag).count;
   uint16 *symbol_set_selectors;
-  n_symbol_sets = symbol_set_dir_length/14;
+  n_symbol_sets = symbol_set_dir_length / 14;
   symbol_set_table = new symbol_set[n_symbol_sets];
   unsigned int i;
 
@@ -675,20 +681,20 @@ read_symbol_sets(File &f)
     char_table[i].symbol_set = NO_SYMBOL_SET;
 
   for (i = 0; i < n_symbol_sets; i++) {
-    f.seek(tag_info(symbol_set_tag).value + i*14);
-    (void)f.get_uint32();		// offset to symbol set name
-    uint32 off1 = f.get_uint32();	// offset to selection string
-    uint32 off2 = f.get_uint32();	// offset to symbol set index array
+    f.seek(tag_info(symbol_set_tag).value + i * 14);
+    (void)f.get_uint32();	   // offset to symbol set name
+    uint32 off1 = f.get_uint32(); // offset to selection string
+    uint32 off2 = f.get_uint32(); // offset to symbol set index array
 
     f.seek(off1);
-    uint16 kind = 0;			// HP-GL "Kind 1" symbol set value
+    uint16 kind = 0;		// HP-GL "Kind 1" symbol set value
     unsigned int j;
     for (j = 0; j < off2 - off1; j++) {
       unsigned char c = f.get_byte();
       if ('0' <= c && c <= '9')		// value
-	kind = kind*10 + (c - '0');
+	kind = kind * 10 + (c - '0');
       else if ('A' <= c && c <= 'Z')	// terminator
-	kind = kind*32 + (c - 64);
+	kind = kind * 32 + (c - 64);
     }
     symbol_set_table[i].select = kind;
     for (j = 0; j < 256; j++)
@@ -909,10 +915,12 @@ read_and_output_kernpairs(File &f)
 	  && char_table[i2].symbol_set != NO_SYMBOL_SET
 	  && char_table[i1].charcode < charcode_name_table_size
 	  && char_table[i2].charcode < charcode_name_table_size) {
-	for (name_list *p = charcode_name_table[char_table[i1].charcode];
+	for (name_list *p
+	        = charcode_name_table[char_table[i1].charcode];
 	     p;
 	     p = p->next)
-	  for (name_list *q = charcode_name_table[char_table[i2].charcode];
+	  for (name_list *q
+	         = charcode_name_table[char_table[i2].charcode];
 	       q;
 	       q = q->next)
 	    if (!equal(p->name, UNNAMED) && !equal(q->name, UNNAMED))
@@ -926,8 +934,8 @@ static void
 output_charset(const int tfm_type)
 {
   require_tag(slant_tag);
-  double slant_angle = int16(tag_info(slant_tag).value)*PI/18000.0;
-  double slant = sin(slant_angle)/cos(slant_angle);
+  double slant_angle = int16(tag_info(slant_tag).value) * PI / 18000.0;
+  double slant = sin(slant_angle) / cos(slant_angle);
 
   if (italic_flag)
     require_tag(x_height_tag);
@@ -942,7 +950,8 @@ output_charset(const int tfm_type)
     // the glyph is bound to one of the searched symbol sets
     if (char_table[i].symbol_set != NO_SYMBOL_SET) {
       // the character was in the map file
-      if (charcode < charcode_name_table_size && charcode_name_table[charcode])
+      if ((charcode < charcode_name_table_size)
+	   && charcode_name_table[charcode])
 	printf("%s", charcode_name_table[charcode]->name);
       else if (!all_flag)
 	continue;
@@ -980,16 +989,19 @@ output_charset(const int tfm_type)
 	       depth, italic_correction, left_italic_correction,
 	       subscript_correction);
       else if (left_italic_correction != 0)
-	printf(",%d,%d,%d", depth, italic_correction, left_italic_correction);
+	printf(",%d,%d,%d", depth, italic_correction,
+	       left_italic_correction);
       else if (italic_correction != 0)
 	printf(",%d,%d", depth, italic_correction);
       else if (depth != 0)
 	printf(",%d", depth);
       // This is fairly arbitrary.  Fortunately it doesn't much matter.
       unsigned type = 0;
-      if (char_table[i].ascent > int16(tag_info(lower_ascent_tag).value)*9/10)
+      if (char_table[i].ascent
+	  > int16(tag_info(lower_ascent_tag).value) * 9 / 10)
 	type |= 2;
-      if (char_table[i].descent < int16(tag_info(lower_descent_tag).value)*9/10)
+      if (char_table[i].descent
+	  < int16(tag_info(lower_descent_tag).value) * 9 / 10)
 	type |= 1;
       printf("\t%d\t%d", type,
 	     char_table[i].symbol_set*256 + char_table[i].code);
@@ -1008,7 +1020,8 @@ output_charset(const int tfm_type)
       if (charcode < charcode_name_table_size
 	  && charcode_name_table[charcode])
 	for (name_list *p = charcode_name_table[charcode]->next;
-	     p; p = p->next)
+	     p;
+	     p = p->next)
 	  printf("%s\t\"\n", p->name);
     }
     // warnings about characters in mapfile not found in TFM
@@ -1017,7 +1030,9 @@ output_charset(const int tfm_type)
       char *name = charcode_name_table[charcode]->name;
       // don't warn about Unicode or unnamed glyphs
       //  that aren't in the TFM file
-      if (tfm_type == UNICODE && !quiet_flag && !equal(name, UNNAMED)
+      if (tfm_type == UNICODE
+	  && !quiet_flag
+	  && !equal(name, UNNAMED)
 	  && !is_uname(name)) {
 	fprintf(stderr, "%s: warning: symbol U+%04X (%s",
 		program_name, charcode, name);
@@ -1026,7 +1041,8 @@ output_charset(const int tfm_type)
 	  fprintf(stderr, ", %s", p->name);
 	fprintf(stderr, ") not in any searched symbol set\n");
       }
-      else if (!quiet_flag && !equal(name, UNNAMED) && !is_uname(name)) {
+      else if (!quiet_flag && !equal(name, UNNAMED) && !is_uname(name))
+      {
 	fprintf(stderr, "%s: warning: symbol MSL %d (%s",
 		program_name, charcode, name);
 	for (name_list *p = charcode_name_table[charcode]->next;
@@ -1114,11 +1130,13 @@ dump_tags(File &f)
 		 em_fract(tag_info(t).value));
 	  break;
 	case word_spacing_tag:
-	  printf(" Interword Spacing (%u DU: %.2f em)", tag_info(t).value,
+	  printf(" Interword Spacing (%u DU: %.2f em)",
+		 tag_info(t).value,
 		 em_fract(tag_info(t).value));
 	  break;
 	case recommended_line_spacing_tag:
-	  printf(" Recommended Line Spacing (%u DU: %.2f em)", tag_info(t).value,
+	  printf(" Recommended Line Spacing (%u DU: %.2f em)",
+		 tag_info(t).value,
 		 em_fract(tag_info(t).value));
 	  break;
 	case x_height_tag:
@@ -1134,19 +1152,23 @@ dump_tags(File &f)
 		 em_fract(tag_info(t).value));
 	  break;
 	case lower_ascent_tag:
-	  printf(" Lowercase Ascent (%u DU: %.2f em)", tag_info(t).value,
+	  printf(" Lowercase Ascent (%u DU: %.2f em)",
+		 tag_info(t).value,
 		 em_fract(tag_info(t).value));
 	  break;
 	case underscore_thickness_tag:
-	  printf(" Underscore Thickness (%u DU: %.2f em)", tag_info(t).value,
+	  printf(" Underscore Thickness (%u DU: %.2f em)",
+		 tag_info(t).value,
 		 em_fract(tag_info(t).value));
 	  break;
 	case uppercase_accent_height_tag:
-	  printf(" Uppercase Accent Height (%u DU: %.2f em)", tag_info(t).value,
+	  printf(" Uppercase Accent Height (%u DU: %.2f em)",
+		 tag_info(t).value,
 		 em_fract(tag_info(t).value));
 	  break;
 	case lowercase_accent_height_tag:
-	  printf(" Lowercase Accent Height (%u DU: %.2f em)", tag_info(t).value,
+	  printf(" Lowercase Accent Height (%u DU: %.2f em)",
+		 tag_info(t).value,
 		 em_fract(tag_info(t).value));
 	  break;
 	case width_tag:
@@ -1174,18 +1196,22 @@ dump_tags(File &f)
 	printf(" %5d", int16(tag_info(t).value));
 	switch (i) {
 	case slant_tag:
-	  printf(" Slant (%.2f degrees)", double(tag_info(t).value) / 100);
+	  printf(" Slant (%.2f degrees)",
+		 double(tag_info(t).value) / 100);
 	  break;
 	case max_descent_tag:
-	  printf(" Maximum Descent (%d DU: %.2f em)", int16(tag_info(t).value),
+	  printf(" Maximum Descent (%d DU: %.2f em)",
+		 int16(tag_info(t).value),
 		 em_fract(int16(tag_info(t).value)));
 	  break;
 	case lower_descent_tag:
-	  printf(" Lowercase Descent (%d DU: %.2f em)", int16(tag_info(t).value),
+	  printf(" Lowercase Descent (%d DU: %.2f em)",
+		 int16(tag_info(t).value),
 		 em_fract(int16(tag_info(t).value)));
 	  break;
 	case underscore_depth_tag:
-	  printf(" Underscore Depth (%d DU: %.2f em)", int16(tag_info(t).value),
+	  printf(" Underscore Depth (%d DU: %.2f em)",
+		 int16(tag_info(t).value),
 		 em_fract(int16(tag_info(t).value)));
 	  break;
 	case left_extent_tag:
@@ -1280,9 +1306,9 @@ dump_symbol_sets(File &f)
 
   for (uint32 i = 0; i < num_symbol_sets; i++) {
     f.seek(tag_info(symbol_set_tag).value + i * 14);
-    (void)f.get_uint32();		// offset to symbol set name
-    uint32 off1 = f.get_uint32();	// offset to selection string
-    uint32 off2 = f.get_uint32();	// offset to symbol set index array
+    (void)f.get_uint32();	  // offset to symbol set name
+    uint32 off1 = f.get_uint32(); // offset to selection string
+    uint32 off2 = f.get_uint32(); // offset to symbol set index array
     f.seek(off1);
     for (uint32 j = 0; j < off2 - off1; j++) {
       unsigned char c = f.get_byte();
@@ -1324,7 +1350,8 @@ dump_symbols(int tfm_type)
 	     i, charcode);
       if (char_table[i].symbol_set != NO_SYMBOL_SET)
 	printf("(%3s %3d)",
-	       show_symset(char_table[i].symbol_set), char_table[i].code);
+	       show_symset(char_table[i].symbol_set),
+	       char_table[i].code);
       putchar('\n');
     }
   }
@@ -1421,6 +1448,7 @@ unicode_to_ucode_name(int ucode)
   return value;
 }
 
+/* TODO: boolify */
 static int
 is_uname(char *name)
 {
@@ -1428,7 +1456,6 @@ is_uname(char *name)
   size_t len = strlen(name);
   if (len % 5)
     return 0;
-
   if (name[0] != 'u')
     return 0;
   for (i = 1; i < 4; i++)
@@ -1437,10 +1464,10 @@ is_uname(char *name)
   for (i = 5; i < len; i++)
     if (i % 5 ? !csxdigit(name[i]) : name[i] != '_')
       return 0;
-
   return 1;
 }
 
+/* TODO: boolify */
 static int
 read_map(const char *file, const int tfm_type)
 {
@@ -1523,7 +1550,8 @@ read_map(const char *file, const int tfm_type)
       charcode_name_table_size = n + 256;
       charcode_name_table = new name_list *[charcode_name_table_size];
       if (old_table) {
-	memcpy(charcode_name_table, old_table, old_size*sizeof(name_list *));
+	memcpy(charcode_name_table, old_table,
+	       old_size * sizeof(name_list *));
 	delete[] old_table;
       }
       for (size_t i = old_size; i < charcode_name_table_size; i++)
@@ -1534,7 +1562,8 @@ read_map(const char *file, const int tfm_type)
     for (int names = 1; ptr; ptr = strtok(NULL, " \n\t")) {
       if (names++ > 1 && *ptr == '#')
 	break;
-      charcode_name_table[n] = new name_list(ptr, charcode_name_table[n]);
+      charcode_name_table[n]
+	= new name_list(ptr, charcode_name_table[n]);
     }
   }
   fclose(fp);
@@ -1550,13 +1579,12 @@ xbasename(const char *s)
   const char *b = strrchr(s, DIR_SEPS[0]), *b1;
   const char *sep = &DIR_SEPS[1];
 
-  while (*sep)
-    {
-      b1 = strrchr(s, *sep);
-      if (b1 && (!b || b1 > b))
-	b = b1;
-      sep++;
-    }
+  while (*sep) {
+    b1 = strrchr(s, *sep);
+    if (b1 && (!b || b1 > b))
+      b = b1;
+    sep++;
+  }
   return b ? b + 1 : s;
 }
 
