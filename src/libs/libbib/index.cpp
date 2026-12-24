@@ -206,7 +206,7 @@ bool index_search_item::load(int fd)
   unused(&fd_closer);
   struct stat sb;
   if (fstat(fd, &sb) < 0) {
-    error("can't fstat index '%1': %2", name, strerror(errno));
+    error("cannot get status of file '%1': %2", name, strerror(errno));
     return false;
   }
   if (!S_ISREG(sb.st_mode)) {
@@ -228,7 +228,7 @@ bool index_search_item::load(int fd)
   else {
     addr = buffer = (char *)malloc(size);
     if (buffer == 0 /* nullptr */) {
-      error("can't allocate memory to process index '%1'", name);
+      error("cannot allocate memory to process index file '%1'", name);
       return false;
     }
     char *ptr = buffer;
@@ -240,7 +240,7 @@ bool index_search_item::load(int fd)
 	return false;
       }
       if (nread < 0) {
-	error("read error on index '%1': %2", name, strerror(errno));
+	error("read error on index file '%1': %2", name, strerror(errno));
 	return false;
       }
       bytes_to_read -= nread;
@@ -253,8 +253,8 @@ bool index_search_item::load(int fd)
     return false;
   }
   if (header.version != INDEX_VERSION) {
-    error("version number in index '%1' is wrong: was %2, should be %3",
-	  name, header.version, INDEX_VERSION);
+    error("version number in index file '%1' is wrong: was %2,"
+	  " should be %3", name, header.version, INDEX_VERSION);
     return false;
   }
   const char *problem = check_header(&header, size);
@@ -320,7 +320,7 @@ bool index_search_item::is_valid()
   const char *reason = get_invalidity_reason();
   if (!reason)
     return true;
-  error("'%1' is bad: %2", name, reason);
+  error("index file '%1' is invalid: %2", name, reason);
   return false;
 }
 
@@ -432,12 +432,13 @@ int index_search_item_iterator::get_tag(int tagno,
   const char *filename = indx->munge_filename(indx->pool + tp->filename_index);
   int fd = open(filename, O_RDONLY | O_BINARY);
   if (fd < 0) {
-    error("can't open '%1': %2", filename, strerror(errno));
+    error("cannot open file '%1': %2", filename, strerror(errno));
     return 0;
   }
   struct stat sb;
   if (fstat(fd, &sb) < 0) {
-    error("can't fstat: %1", strerror(errno));
+    error("cannot get status of file '%1': %2", filename,
+	  strerror(errno));
     close(fd);
     return 0;
   }
@@ -450,18 +451,21 @@ int index_search_item_iterator::get_tag(int tagno,
   int res = 0;
   FILE *fp = fdopen(fd, FOPEN_RB);
   if (!fp) {
-    error("fdopen failed");
+    error("cannot open file '%1' by descriptor: %2", filename,
+	  strerror(errno));
     close(fd);
     return 0;
   }
   if (tp->start != 0 && fseek(fp, long(tp->start), 0) < 0)
-    error("can't seek on '%1': %2", filename, strerror(errno));
+    error("cannot seek within file '%1': %2",
+	  filename, strerror(errno));
   else {
     int length = tp->length;
     int err = 0;
     if (length == 0) {
       if (fstat(fileno(fp), &sb) < 0) {
-	error("can't stat '%1': %2", filename, strerror(errno));
+	error("cannot get status of file '%1': %2", filename,
+	      strerror(errno));
 	err = 1;
       }
       else if (!S_ISREG(sb.st_mode)) {
@@ -478,7 +482,7 @@ int index_search_item_iterator::get_tag(int tagno,
 	buf = new char[buflen];
       }
       if (fread(buf + 1, 1, length, fp) != (size_t)length)
-	error("fread on '%1' failed: %2", filename, strerror(errno));
+	error("cannot read file '%1': %2", filename, strerror(errno));
       else {
 	buf[0] = '\n';
 	// Remove the CR characters from CRLF pairs.
@@ -640,7 +644,8 @@ void index_search_item::read_common_words_file()
   errno = 0;
   FILE *fp = fopen(common_words_file, "r");
   if (!fp) {
-    error("can't open '%1': %2", common_words_file, strerror(errno));
+    error("cannot open common words file '%1': %2", common_words_file,
+	  strerror(errno));
     return;
   }
   common_words_table_size = ceil_prime(2 * header.common);
@@ -700,11 +705,12 @@ void index_search_item::check_files()
     const char *path = munge_filename(ptr);
     struct stat sb;
     if (stat(path, &sb) < 0)
-      error("can't stat '%1': %2", path, strerror(errno));
+      error("cannot get status of file '%1': %2", path,
+	    strerror(errno));
     else if (sb.st_mtime > mtime) {
       int fd = open(path, O_RDONLY | O_BINARY);
       if (fd < 0)
-	error("can't open '%1': %2", path, strerror(errno));
+	error("cannot open file '%1': %2", path, strerror(errno));
       else
 	add_out_of_date_file(fd, path, filename_id + (ptr - pool));
     }

@@ -122,14 +122,16 @@ output=$(printf '.R1\ndatabase nonexistent.bib\n.R2\n' | "$refer" 2>&1 \
   >/dev/null)
 
 echo "checking line number of attempt to load nonexistent database"
-echo "$output" | grep -q "refer:.*:2:.*can't open 'nonexistent\.bib':" \
+echo "$output" \
+  | grep -q "refer:.*:2:.*cannot open 'nonexistent\.bib':" \
   || wail
 
 output=$(printf '.R1\ninclude nonexistent.bib\n.R2\n' | "$refer" 2>&1 \
   >/dev/null)
 
 echo "checking line number of attempt to load nonexistent inclusion"
-echo "$output" | grep -q "refer:.*:2:.*can't open 'nonexistent\.bib':" \
+echo "$output" \
+  | grep -q "refer:.*:2:.*cannot open 'nonexistent\.bib':" \
   || wail
 test -z "$fail" || exit 1
 

@@ -313,7 +313,8 @@ int file_buffer::load(int fd, const char *filename)
 {
   struct stat sb;
   if (fstat(fd, &sb) < 0)
-    error("can't fstat '%1': %2", filename, strerror(errno));
+    error("cannot get file status of '%1': %2", filename,
+	  strerror(errno));
   else if (!S_ISREG(sb.st_mode))
     error("'%1' is not a regular file", filename);
   else {
@@ -333,7 +334,7 @@ int file_buffer::load(int fd, const char *filename)
       char c;
       nread = read(fd, &c, 1);
       if (nread != 0)
-	error("size of '%1' increased", filename);
+	error("size of '%1' unexpectedly increased", filename);
       else if (memchr(buffer + 4, '\0', size < 1024 ? size : 1024) != 0)
 	error("database '%1' is a binary file", filename);
       else {

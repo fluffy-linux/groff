@@ -157,7 +157,8 @@ int main(int argc, char **argv)
   int count;
   for (count = 0; iter.next(&start, &len); count++) {
     if (fwrite(start, 1, len, stdout) != len)
-      fatal("write error on stdout: %1", strerror(errno));
+      fatal("cannot write to standard output stream: %1",
+	    strerror(errno));
     // Can happen for last reference in file.
     if (start[len - 1] != '\n')
       putchar('\n');

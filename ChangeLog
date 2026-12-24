@@ -1,5 +1,37 @@
 2026-12-23  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	[libbib,refer,lkbib]: Clarify diagnostic messages.
+
+	* src/libs/libbib/index.cpp (index_search_item::load)
+	(index_search_item_iterator::get_tag)
+	(index_search_item::check_files):
+	* src/libs/libbib/linear.cpp (file_buffer_load):
+	* src/libs/libbib/search.cpp (search_list::add_file):
+	* src/preproc/refer/command.cpp (input_stack::push_file):
+	Say "cannot" instead of "can't".  Continues the long process of
+	fixing Savannah #66519.
+	* src/libs/libbib/index.cpp (index_search_item::load)
+	(index_search_item::is_valid):
+	Clarify when the operation that fails relates to an index file.
+	* src/libs/libbib/index.cpp
+	(index_search_item::read_common_words_file): Clarify when the
+	operation that fails relates to a common words file.
+	(index_search_item::is_valid): Favor term "invalid" over "bad".
+	* src/libs/libbib/linear.cpp (file_buffer_load):
+	* src/utils/lkbib/lkbib.cpp (main):
+	Explicitly characterize unexpected changes in the size of the
+	file being manipulated as...unexpected.
+	* src/libs/libbib/index.cpp (index_search_item::load)
+	(index_search_item_iterator::get_tag)
+	(index_search_item::check_files):
+	* src/utils/lkbib/lkbib.cpp (main): Recast error diagnostics to
+	better inform those who are not Unix nerds.
+
+	* src/preproc/refer/tests/report-correct-line-numbers.sh: Update
+	test expectations.
+
+2026-12-23  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/libs/libbib/linear.cpp (file_buffer::get_start): Fix code
 	style nit.  Parenthesize formally complex expression.
 
