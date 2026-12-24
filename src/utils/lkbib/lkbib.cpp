@@ -164,7 +164,7 @@ int main(int argc, char **argv)
       putchar('\n');
     putchar('\n');
   }
-  return !match_count;
+  exit((match_count > 0) ? EXIT_SUCCESS : EXIT_FAILURE);
 }
 
 // Local Variables:

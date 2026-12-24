@@ -172,7 +172,7 @@ int main(int argc, char **argv)
   }
   if (is_interactive)
     putc('\n', stderr);
-  return 0;
+  exit(EXIT_SUCCESS);
 }
 
 // Local Variables:

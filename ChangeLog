@@ -1,5 +1,16 @@
 2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	[lkbib,lookbib]: Slightly refactor.
+
+	* src/utils/lkbib/lkbib.cpp (main)
+	* src/utils/lookbib/lookbib.cpp (main): "Return" from `main()`
+	using exit(3) rather than `return` statement.
+	* src/utils/lkbib/lkbib.cpp (main): Use an explicitly
+	Boolean-valued expression rather than punning an integer to a
+	Boolean value.
+
+2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/utils/lkbib/lkbib.cpp (main)
 	* src/utils/lookbib/lookbib.cpp (main): Trivially refactor.
 	Rename local variable `count` to `match_count`.
