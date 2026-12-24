@@ -45,6 +45,7 @@ class linear_searcher {
 			       const char * /* bufend */,
 			       const char ** = 0 /* nullptr */)
     const;
+  // TODO: boolify
   int check_match(const char * /* buf */, const char * /* bufend */,
 		  const char * /* match */, int,
 		  const char ** /* cont */, const char ** /* start */)
@@ -53,6 +54,7 @@ public:
   linear_searcher(const char * /* query */, int /* query_len */,
 		  const char * /* ign */, int /* trunc */);
   ~linear_searcher();
+  // TODO: boolify
   int search(const char * /* buf */, const char * /* bufend */,
 	     const char **, size_t *) const;
 };
@@ -66,6 +68,7 @@ class search_list_iterator {
 public:
   search_list_iterator(search_list *, const char *);
   ~search_list_iterator();
+  // TODO: boolify
   int next(const char **, size_t *, reference_id * = 0 /* nullptr */);
 };
 
@@ -79,6 +82,7 @@ public:
   virtual search_item_iterator *make_search_item_iterator(const char *)
     = 0;
   virtual ~search_item();
+  // TODO: boolify
   int is_named(const char *) const;
   virtual int next_filename_id() const;
 };
@@ -87,6 +91,7 @@ class search_item_iterator {
   char shut_g_plus_plus_up;
 public:
   virtual ~search_item_iterator();
+  // TODO: boolify
   virtual int next(const linear_searcher &, const char **, size_t *,
 		   reference_id *) = 0;
 };
