@@ -46,8 +46,8 @@ search_list::search_list()
 
 search_list::~search_list()
 {
-  assert(niterators == 0);
-  while (list) {
+  assert(0 == niterators);
+  while (list != 0 /* nullptr */) {
     search_item *tem = list->next;
     delete list;
     list = tem;
@@ -57,7 +57,7 @@ search_list::~search_list()
 void search_list::add_file(const char *filename, int silent)
 {
   search_item *p = make_index_search_item(filename, next_fid);
-  if (!p) {
+  if (0 /* nullptr */ == p) {
     int fd = open(filename, O_RDONLY | O_BINARY);
     if (fd < 0) {
       if (!silent)
@@ -66,9 +66,9 @@ void search_list::add_file(const char *filename, int silent)
     else
       p = make_linear_search_item(fd, filename, next_fid);
   }
-  if (p) {
+  if (p != 0 /* nullptr */) {
     search_item **pp;
-    for (pp = &list; *pp; pp = &(*pp)->next)
+    for (pp = &list; *pp != 0 /* nullptr */; pp = &(*pp)->next)
       ;
     *pp = p;
     next_fid = p->next_filename_id();
@@ -78,7 +78,7 @@ void search_list::add_file(const char *filename, int silent)
 int search_list::nfiles() const
 {
   int n = 0;
-  for (search_item *ptr = list; ptr; ptr = ptr->next)
+  for (search_item *ptr = list; ptr != 0 /* nullptr */; ptr = ptr->next)
     n++;
   return n;
 }
@@ -98,11 +98,12 @@ search_list_iterator::~search_list_iterator()
   delete iter;
 }
 
+// TODO: boolify
 int search_list_iterator::next(const char **pp, size_t *lenp,
 			       reference_id *ridp)
 {
-  while (ptr) {
-    if (iter == 0)
+  while (ptr != 0 /* nullptr */) {
+    if (0 /* nullptr */ == iter)
       iter = ptr->make_search_item_iterator(query);
     if (iter->next(searcher, pp, lenp, ridp))
       return 1;
@@ -127,12 +128,12 @@ search_item::~search_item()
 // TODO: boolify
 int search_item::is_named(const char *nm) const
 {
-  return strcmp(name, nm) == 0;
+  return (strcmp(name, nm) == 0);
 }
 
 int search_item::next_filename_id() const
 {
-  return filename_id + 1;
+  return (filename_id + 1);
 }
 
 search_item_iterator::~search_item_iterator()

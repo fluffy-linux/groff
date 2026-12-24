@@ -1,5 +1,20 @@
 2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/libs/libbib/search.cpp: Fix code style nits.
+	(search_list::~search_list)
+	(search_list_iterator::next): Arrange equality comparison to
+	avoid inadvertent assignment to lvalue.
+	(search_list::~search_list)
+	(search_list::add_file)
+	(search_list_iterator::next): Explicitly compare variable of
+	pointer type to ISO C++98 null pointer literal, instead of
+	punning it down to a Boolean.
+	(search_item::is_named)
+	(search_item::next_filename_id): Parenthesize formally complex
+	expression.
+
+2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/libs/libbib/linear.cpp
 	(linear_searcher::~linear_searcher): Nullify invalidated
 	pointer.
