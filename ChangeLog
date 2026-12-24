@@ -1,5 +1,13 @@
 2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/utils/lkbib/lkbib.cpp (main): Fix memory leak.  Also
+	nullify invalidated pointer.
+
+	Continues the long process of fixing Savannah #68922.  This leak
+	appears to date back to groff's birth.
+
+2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	[lkbib,lookbib]: Slightly refactor.
 
 	* src/utils/lkbib/lkbib.cpp (main)

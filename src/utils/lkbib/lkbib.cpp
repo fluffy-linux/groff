@@ -164,6 +164,8 @@ int main(int argc, char **argv)
       putchar('\n');
     putchar('\n');
   }
+  delete[] buffer;
+  buffer = 0 /* nullptr */;
   exit((match_count > 0) ? EXIT_SUCCESS : EXIT_FAILURE);
 }
 
