@@ -703,7 +703,7 @@ read_symbol_sets(File &f)
 
   symbol_set_selectors = (special_flag ? special_symbol_sets
 				       : text_symbol_sets);
-  for (i = 0; symbol_set_selectors[i] != 0; i++) {
+  for (i = 0; symbol_set_selectors[i] != 0U; i++) {
     unsigned int j;
     for (j = 0; j < n_symbol_sets; j++)
       if (symbol_set_table[j].select == symbol_set_selectors[i])
@@ -725,7 +725,7 @@ read_symbol_sets(File &f)
 
   symbol_set_selectors = (special_flag ? text_symbol_sets
 				       : special_symbol_sets);
-  for (i = 0; symbol_set_selectors[i] != 0; i++) {
+  for (i = 0; symbol_set_selectors[i] != 0U; i++) {
     unsigned int j;
     for (j = 0; j < n_symbol_sets; j++)
       if (symbol_set_table[j].select == symbol_set_selectors[i])
@@ -883,7 +883,9 @@ output_ligatures()
     uint16 charcode = char_table[i].charcode;
     if ((charcode < charcode_name_table_size)
 	&& (char_table[i].symbol_set != NO_SYMBOL_SET)) {
-      for (name_list *p = charcode_name_table[charcode]; p; p = p->next)
+      for (name_list *p = charcode_name_table[charcode];
+	   p != 0 /* nullptr */;
+	   p = p->next)
 	for (unsigned int j = 0; j < countof(ligature_chars); j++)
 	  if (strcmp(p->name, ligature_chars[j]) == 0) {
 	    ligature_mask |= 1 << j;
@@ -917,11 +919,11 @@ read_and_output_kernpairs(File &f)
 	  && (char_table[i2].charcode < charcode_name_table_size)) {
 	for (name_list *p
 	        = charcode_name_table[char_table[i1].charcode];
-	     p;
+	     p != 0 /* nullptr */;
 	     p = p->next)
 	  for (name_list *q
 	         = charcode_name_table[char_table[i2].charcode];
-	       q;
+	       q != 0 /* nullptr */;
 	       q = q->next)
 	    if (!equal(p->name, UNNAMED) && !equal(q->name, UNNAMED))
 		printf("%s %s %d\n", p->name, q->name, scale(val));
@@ -951,7 +953,7 @@ output_charset(const int tfm_type)
     if (char_table[i].symbol_set != NO_SYMBOL_SET) {
       // the character was in the map file
       if ((charcode < charcode_name_table_size)
-	   && charcode_name_table[charcode])
+	   && charcode_name_table[charcode] != 0 /* nullptr */)
 	printf("%s", charcode_name_table[charcode]->name);
       else if (!all_flag)
 	continue;
@@ -1020,7 +1022,7 @@ output_charset(const int tfm_type)
       if ((charcode < charcode_name_table_size)
 	  && (charcode_name_table[charcode]))
 	for (name_list *p = charcode_name_table[charcode]->next;
-	     p;
+	     p != 0 /* nullptr */;
 	     p = p->next)
 	  printf("%s\t\"\n", p->name);
     }
@@ -1037,7 +1039,8 @@ output_charset(const int tfm_type)
 	fprintf(stderr, "%s: warning: symbol U+%04X (%s",
 		program_name, charcode, name);
 	for (name_list *p = charcode_name_table[charcode]->next;
-	     p; p = p->next)
+	     p != 0 /* nullptr */;
+	     p = p->next)
 	  fprintf(stderr, ", %s", p->name);
 	fprintf(stderr, ") not in any searched symbol set\n");
       }
@@ -1046,7 +1049,8 @@ output_charset(const int tfm_type)
 	fprintf(stderr, "%s: warning: symbol MSL %d (%s",
 		program_name, charcode, name);
 	for (name_list *p = charcode_name_table[charcode]->next;
-	     p; p = p->next)
+	     p != 0 /* nullptr */;
+	     p = p->next)
 	  fprintf(stderr, ", %s", p->name);
 	fprintf(stderr, ") not in any searched symbol set\n");
       }
@@ -1339,7 +1343,8 @@ dump_symbols(int tfm_type)
 	       char_table[i].code,
 	       charcode_name_table[charcode]->name);
 	for (name_list *p = charcode_name_table[charcode]->next;
-	      p; p = p->next)
+	      p != 0 /* nullptr */;
+	      p = p->next)
 	  printf(", %s", p->name);
 	putchar('\n');
       }
@@ -1473,7 +1478,7 @@ read_map(const char *file, const int tfm_type)
 {
   errno = 0;
   FILE *fp = fopen(file, "r");
-  if (!fp) {
+  if (0 /* nullptr */ == fp) {
     error("cannot open file '%1': %2", file, strerror(errno));
     return 0;
   }
@@ -1560,7 +1565,7 @@ read_map(const char *file, const int tfm_type)
 
     // a '#' that isn't the first groff name begins a comment
     for (int names = 1;
-	 ptr;
+	 ptr != 0 /* nullptr */;
 	 ptr = strtok(0 /* nullptr */, " \n\t")) {
       if ((names++ > 1) && ('#' == *ptr))
 	break;
@@ -1581,7 +1586,7 @@ xbasename(const char *s)
   const char *b = strrchr(s, DIR_SEPS[0]), *b1;
   const char *sep = &DIR_SEPS[1];
 
-  while (*sep) {
+  while (*sep != '\0') {
     b1 = strrchr(s, *sep);
     if (b1 && (!b || b1 > b))
       b = b1;

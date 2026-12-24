@@ -1,6 +1,18 @@
 2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	* src/utils/hpftodit/hpftodit.cpp: Fix code style nits.
+	(output_ligatures, read_and_output_kernpairs, output_charset)
+	(dump_symbols, read_map): Explicitly compare variables of
+	pointer type to ISO C++98 null pointer literals, instead of
+	punning them down to Booleans.
+	(read_symbol_sets): Compare objects of `uint16` type to unsigned
+	integer literals.
+	(xbasename): Compare object of `char` type to character, not
+	integer, literal.
+
+2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/utils/hpftodit/hpftodit.cpp: Fix code style nits.
 	(main, output_pclproportional, dump_tags, hp_msl_to_ucode_name)
 	(read_map): Arrange equality comparisons to avoid inadvertent
 	assignment to lvalue.
