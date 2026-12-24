@@ -411,7 +411,8 @@ static void
 usage(FILE *stream)
 {
   fprintf(stream,
-"usage: %s [-aqs] [-i n] tfm-file map-file output-font\n"
+"usage: %s [-aqs] [-i italic-correction-size] tfm-file map-file"
+" output-font\n"
 "usage: %s -d tfm-file [map-file]\n"
 "usage: %s {-v | --version}\n"
 "usage: %s --help\n",

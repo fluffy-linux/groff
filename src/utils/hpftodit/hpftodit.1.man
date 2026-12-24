@@ -56,7 +56,7 @@ and
 .SY hpftodit
 .RB [ \-aqs ]
 .RB [ \-i\~\c
-.IR n ]
+.IR italic-correction-size ]
 .I tfm-file
 .I map-file
 .I font-description
