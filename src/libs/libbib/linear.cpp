@@ -404,6 +404,7 @@ linear_searcher::~linear_searcher()
   for (int i = 0; i < nkeys; i++)
     delete keys[i];
   delete[] keys;
+  keys = 0 /* nullptr */;
 }
 
 // TODO: boolify

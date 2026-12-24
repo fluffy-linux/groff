@@ -1,5 +1,11 @@
 2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/libs/libbib/linear.cpp
+	(linear_searcher::~linear_searcher): Nullify invalidated
+	pointer.
+
+2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/libs/libbib/index.cpp: Fix code style nits.
 	(index_search_item::load)
 	(index_search_item::get_invalidity_reason)
