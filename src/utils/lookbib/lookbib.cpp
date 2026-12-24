@@ -138,9 +138,9 @@ int main(int argc, char **argv)
   if (list.nfiles() == 0)
     fatal("no databases");
   char line[1024];
-  int interactive = isatty(fileno(stdin));
+  bool is_interactive = isatty(fileno(stdin));
   for (;;) {
-    if (interactive) {
+    if (is_interactive) {
       fputs("> ", stderr);
       fflush(stderr);
     }
@@ -165,12 +165,12 @@ int main(int argc, char **argv)
       putchar('\n');
     }
     fflush(stdout);
-    if (interactive) {
+    if (is_interactive) {
       fprintf(stderr, "%d found\n", count);
       fflush(stderr);
     }
   }
-  if (interactive)
+  if (is_interactive)
     putc('\n', stderr);
   return 0;
 }
