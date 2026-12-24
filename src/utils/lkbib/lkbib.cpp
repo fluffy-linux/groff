@@ -136,7 +136,7 @@ int main(int argc, char **argv)
   else if (want_to_search_default_database)
     list.add_file(DEFAULT_INDEX, 1);
   if (list.nfiles() == 0)
-    fatal("no databases");
+    fatal("cannot locate any databases");
   int total_len = 0;
   int i;
   for (i = optind; i < argc; i++)

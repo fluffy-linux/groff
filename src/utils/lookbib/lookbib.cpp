@@ -136,7 +136,7 @@ int main(int argc, char **argv)
   for (int i = optind; i < argc; i++)
     list.add_file(argv[i]);
   if (list.nfiles() == 0)
-    fatal("no databases");
+    fatal("cannot locate any databases");
   char line[1024];
   bool is_interactive = isatty(fileno(stdin));
   for (;;) {

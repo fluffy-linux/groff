@@ -1,5 +1,11 @@
 2026-12-23  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/utils/lkbib/lkbib.cpp (main):
+	* src/utils/lookbib/lookbib.cpp (main): Clarify fatal
+	diagnostics.
+
+2026-12-23  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/utils/lookbib/lookbib.cpp (main): Boolify local variable
 	`interactive` and rename it to `is_interactive`.
 
