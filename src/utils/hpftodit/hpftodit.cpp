@@ -390,7 +390,7 @@ main(int argc, char **argv)
     // convert from thousandths of an em to design units
     italic_sep = int(italic_sep * upem / 1000 + 0.5);
   read_char_table(f);
-  if (nchars == 0)
+  if (0 == nchars)
     fatal("TFM file lacks character data");
   if (!debug_flag) {
     output_font_name(f);
@@ -811,7 +811,7 @@ static void
 output_pclproportional()
 {
   require_tag(spacing_tag);
-  printf("pclproportional %d\n", tag_info(spacing_tag).value == 0);
+  printf("pclproportional %d\n", 0 == tag_info(spacing_tag).value);
 }
 
 static void
@@ -1119,9 +1119,9 @@ dump_tags(File &f)
 	  printf(" Serif Style (%u)", tag_info(t).value);
 	  break;
 	case posture_tag:
-	  printf(" Posture (%s)", (tag_info(t).value == 0)
+	  printf(" Posture (%s)", (0 == tag_info(t).value)
 				  ? "Upright"
-				  : (tag_info(t).value == 1)
+				  : (1 == tag_info(t).value)
 				    ? "Italic"
 				    : "Alternate Italic");
 	  break;
@@ -1243,7 +1243,7 @@ dump_tags(File &f)
 	  printf(" Average Width");
 	  break;
 	}
-	if (tag_info(t).count == 1) {
+	if (1 == tag_info(t).count) {
 	  f.seek(tag_info(t).value);
 	  uint32 num = f.get_uint32();
 	  uint32 den = f.get_uint32();
@@ -1376,7 +1376,7 @@ hp_msl_to_ucode_name(int msl)
   char codestr[21]; // 19 digits + possible sign + \0
   sprintf(codestr, "%d", msl);
   const char *ustr = hp_msl_to_unicode_code(codestr);
-  if (ustr == 0 /* nullptr */)
+  if (0 /* nullptr */ == ustr)
     ustr = UNNAMED;
   else {
     char *nonum;
@@ -1486,7 +1486,7 @@ read_map(const char *file, const int tfm_type)
     char *ptr = buf;
     while (csspace(*ptr))
       ptr++;
-    if ((*ptr == '\0') || (*ptr == '#'))
+    if (('\0' == *ptr) || ('#' == *ptr))
       continue;
     ptr = strtok(ptr, " \n\t");
     if (!ptr)
@@ -1505,7 +1505,7 @@ read_map(const char *file, const int tfm_type)
     }
 
     ptr = strtok(0 /* nullptr */, " \n\t");
-    if (!ptr)
+    if (0 /* nullptr */ == ptr)
       continue;
     int unicode = int(strtol(ptr, &nonum, 16));
     if (*nonum != '\0') {
@@ -1535,7 +1535,7 @@ read_map(const char *file, const int tfm_type)
     }
 
     ptr = strtok(0 /* nullptr */, " \n\t");
-    if (!ptr) {					// groff name
+    if (0 /* nullptr */ == ptr) {			// groff name
       error("missing name(s)");
       fclose(fp);
       return 0;
@@ -1562,7 +1562,7 @@ read_map(const char *file, const int tfm_type)
     for (int names = 1;
 	 ptr;
 	 ptr = strtok(0 /* nullptr */, " \n\t")) {
-      if ((names++ > 1) && (*ptr == '#'))
+      if ((names++ > 1) && ('#' == *ptr))
 	break;
       charcode_name_table[n]
 	= new name_list(ptr, charcode_name_table[n]);

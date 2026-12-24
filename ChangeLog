@@ -1,6 +1,13 @@
 2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	* src/utils/hpftodit/hpftodit.cpp: Fix code style nits.
+	(main, output_pclproportional, dump_tags, hp_msl_to_ucode_name)
+	(read_map): Arrange equality comparisons to avoid inadvertent
+	assignment to lvalue.
+
+2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/utils/hpftodit/hpftodit.cpp: Fix code style nits.
 	(main, File::get_uint32, read_tags, read_symbol_sets)
 	(output_ligatures, read_and_output_kernpairs, output_charset)
 	(dump_tags, dump_symbol_sets, dump_symbols)
