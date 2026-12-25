@@ -393,7 +393,8 @@ What To Do
   to about 2014, but absent from distribution archives--a broken
   sequence of copyright coverage years makes little difference.  If the
   work's copyright ends up being litigated, one can expect a legal
-  demand for production of its revision history.
+  demand for production of its revision history regardless of the form
+  the copyright notices take.
 
   Prior to 2014, groff's Git history is coarser, being reconstructed
   from CVS, and prior to February 2000, each commit is a snapshot of a
