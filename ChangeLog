@@ -1,5 +1,14 @@
 2026-12-25  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/utils/indxbib/indxbib.cpp: Fix code style nits.
+	(main, get_cwd, read_common_words_file, do_whole_file, do_file)
+	(possibly_store_key, store_key): Arrange equality comparisons to
+	avoid inadvertent assignment to lvalue.
+	(store_key): `const`-qualify `len` parameter to avoid having to
+	bother with the foregoing.
+
+2026-12-25  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/utils/indxbib/indxbib.cpp: Trivially refactor.
 	(struct block): Rename integer member `used` to `use_count` to
 	more clearly express a quantity rather than (possibly) a logical

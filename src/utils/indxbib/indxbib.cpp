@@ -212,7 +212,7 @@ int main(int argc, char **argv)
       assert(0 == "unhandled getopt_long return value");
       break;
     }
-  if ((optind >= argc) && (foption == 0 /* nullptr */)) {
+  if ((optind >= argc) && (0 /* nullptr */ == foption)) {
     error("no file operands and no command-line 'f' option specified");
     usage(stderr);
     exit(2);
@@ -267,7 +267,7 @@ int main(int argc, char **argv)
   if (fd < 0)
     fatal("cannot create temporary index file: %1", strerror(errno));
   indxfp = fdopen(fd, FOPEN_WB);
-  if (indxfp == 0 /* nullptr */)
+  if (0 /* nullptr */ == indxfp)
     fatal("unable to open temporary index file: %1", strerror(errno));
   if (fseek(indxfp, sizeof(index_header), 0) < 0)
     fatal("cannot seek past index header: %1", strerror(errno));
@@ -285,7 +285,7 @@ int main(int argc, char **argv)
     for (;;) {
       int c;
       for (c = getc(fp); c != '\n' && c != EOF; c = getc(fp)) {
-	if (c == '\0')
+	if ('\0' == c)
 	  error_with_file_and_line(foption, lineno,
 				   "nul character in pathname ignored");
 	else
@@ -297,7 +297,7 @@ int main(int argc, char **argv)
 	  failed = 1;
 	path.clear();
       }
-      if (c == EOF)
+      if (EOF == c)
 	break;
       lineno++;
     }
@@ -399,7 +399,7 @@ static char *get_cwd()
       fatal("cannot determine current working directory: %1",
 	    strerror(errno));
     delete[] buf;
-    if (size == INT_MAX)
+    if (INT_MAX == size)
       fatal("current working directory name exceeds %1 bytes", INT_MAX);
     if (size > INT_MAX/2)
       size = INT_MAX;
@@ -433,7 +433,7 @@ static void read_common_words_file()
     int c = getc(fp);
     while (c != EOF && !csalnum(c))
       c = getc(fp);
-    if (c == EOF)
+    if (EOF == c)
       break;
     do {
       if (key_len < truncate_len)
@@ -448,7 +448,7 @@ static void read_common_words_file()
     if (++count >= n_ignore_words)
       break;
     key_len = 0;
-    if (c == EOF)
+    if (EOF == c)
       break;
   }
   n_ignore_words = count;
@@ -481,7 +481,7 @@ static int do_whole_file(const char *filename)
 	if (++count >= max_keys_per_item)
 	  break;
       }
-      if (c == EOF)
+      if (EOF == c)
 	break;
     }
   }
@@ -497,7 +497,7 @@ static int do_file(const char *filename)
   // Need binary I/O for MS-DOS/MS-Windows, because indxbib relies on
   // byte counts to be consistent with fseek.
   FILE *fp = fopen(filename, FOPEN_RB);
-  if (fp == 0 /* nullptr */) {
+  if (0 /* nullptr */ == fp) {
     error("cannot open '%1': %2", filename, strerror(errno));
     return 0;
   }
@@ -524,13 +524,13 @@ static int do_file(const char *filename)
   int ref_start = -1;		// start position of current reference
   for (;;) {
     int c = getc(fp);
-    if (c == EOF)
+    if (EOF == c)
       break;
     // We opened the file in binary mode, so we need to skip
     // every CR character before a Newline.
-    if (c == '\r') {
+    if ('\r' == c) {
       int peek = getc(fp);
-      if (peek == '\n') {
+      if ('\n' == peek) {
 	byte_count++;
 	c = peek;
       }
@@ -538,23 +538,23 @@ static int do_file(const char *filename)
 	ungetc(peek, fp);
     }
 #if defined(__MSDOS__) || defined(_MSC_VER) || defined(__EMX__)
-    else if (c == 0x1a)	// ^Z means EOF in text files
+    else if (0x1a == c)	// ^Z means EOF in text files
       break;
 #endif
     byte_count++;
     switch (state) {
     case START:
-      if (c == ' ' || c == '\t') {
+      if (' ' == c || '\t' == c) {
 	space_count++;
 	break;
       }
-      if (c == '\n') {
+      if ('\n' == c) {
 	space_count = 0;
 	break;
       }
       ref_start = byte_count - space_count - 1;
       space_count = 0;
-      if (c == '%')
+      if ('%' == c)
 	state = PERCENT;
       else if (csalnum(c)) {
 	state = KEY;
@@ -598,13 +598,13 @@ static int do_file(const char *filename)
     case PERCENT:
       if (strchr(ignore_fields, c) != 0 /* nullptr */)
 	state = IGNORE;
-      else if (c == '\n')
+      else if ('\n' == c)
 	state = BOL;
       else
 	state = MIDDLE;
       break;
     case IGNORE:
-      if (c == '\n')
+      if ('\n' == c)
 	state = IGNORE_BOL;
       break;
     case IGNORE_BOL:
@@ -642,7 +642,7 @@ static int do_file(const char *filename)
       else {
 	possibly_store_key(key_buffer, key_len);
 	key_len = 0;
-	if (c == '\n')
+	if ('\n' == c)
 	  state = BOL;
 	else
 	  state = MIDDLE;
@@ -652,7 +652,7 @@ static int do_file(const char *filename)
       if (!csalnum(c)) {
 	possibly_store_key(key_buffer, key_len);
 	key_len = 0;
-	if (c == '\n')
+	if ('\n' == c)
 	  state = BOL;
 	else
 	  state = MIDDLE;
@@ -664,7 +664,7 @@ static int do_file(const char *filename)
 	key_buffer[0] = c;
 	key_len = 1;
       }
-      else if (c == '\n')
+      else if ('\n' == c)
 	state = BOL;
       break;
     default:
@@ -731,7 +731,7 @@ static void possibly_store_key(char *s, int len)
 }
 
 // TODO: boolify
-static int store_key(char *s, int len)
+static int store_key(char *s, const int len)
 {
   if (len < shortest_len)
     return 0;
@@ -741,7 +741,7 @@ static int store_key(char *s, int len)
       is_number = 0;
       s[i] = cmlower(s[i]);
     }
-  if (is_number && !(len == 4 && s[0] == '1' && s[1] == '9'))
+  if (is_number && !(len == 4 && '1' == s[0] && '9' == s[1]))
     return 0;
   int h = hash(s, len) % hash_table_size;
   if (common_words_table) {
