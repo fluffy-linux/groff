@@ -68,7 +68,7 @@ struct block {
   int use_count;
   int v[BLOCK_SIZE];
 
-  block(block *p = 0) : next(p), use_count(0) { }
+  block(block *p = 0 /* nullptr */) : next(p), use_count(0) { }
 };
 
 struct block;
@@ -89,13 +89,13 @@ table_entry *hash_table;
 int hash_table_size = DEFAULT_HASH_TABLE_SIZE;
 // We make this the same size as hash_table so we only have to do one
 // mod per key.
-static word_list **common_words_table = 0;
+static word_list **common_words_table = 0 /* nullptr */;
 char *key_buffer;
 
 FILE *indxfp;
 int ntags = 0;
 string filenames;
-char *temp_index_file = 0;
+char *temp_index_file = 0 /* nullptr */;
 
 const char *ignore_fields = "XYZ";
 const char *common_words_file = COMMON_WORDS_FILE;
@@ -130,11 +130,11 @@ int main(int argc, char **argv)
   static char stderr_buf[BUFSIZ];
   setbuf(stderr, stderr_buf);
 
-  const char *base_name = 0;
+  const char *base_name = 0 /* nullptr */;
   typedef int (*parser_t)(const char *);
   parser_t parser = do_file;
-  const char *directory = 0;
-  const char *foption = 0;
+  const char *directory = 0 /* nullptr */;
+  const char *foption = 0 /* nullptr */;
   int opt;
   static const struct option long_options[] = {
     { "help", no_argument, 0 /* nullptr */, CHAR_MAX + 1 },
@@ -212,7 +212,7 @@ int main(int argc, char **argv)
       assert(0 == "unhandled getopt_long return value");
       break;
     }
-  if ((optind >= argc) && (foption == 0)) {
+  if ((optind >= argc) && (foption == 0 /* nullptr */)) {
     error("no file operands and no command-line 'f' option specified");
     usage(stderr);
     exit(2);
@@ -267,11 +267,11 @@ int main(int argc, char **argv)
   if (fd < 0)
     fatal("cannot create temporary index file: %1", strerror(errno));
   indxfp = fdopen(fd, FOPEN_WB);
-  if (indxfp == 0)
+  if (indxfp == 0 /* nullptr */)
     fatal("unable to open temporary index file: %1", strerror(errno));
   if (fseek(indxfp, sizeof(index_header), 0) < 0)
     fatal("cannot seek past index header: %1", strerror(errno));
-  int failed = 0;
+  int failed = 0; // TODO: boolify
   if (foption) {
     FILE *fp = stdin;
     if (strcmp(foption, "-") != 0) {
@@ -322,12 +322,12 @@ int main(int argc, char **argv)
 #ifdef __MSDOS__
     // RENAME could fail on plain MS-DOS filesystems because
     // INDEX_FILE is an invalid filename, e.g. it has multiple dots.
-    char *fname = p ? index_file + (p - base_name) : 0;
-    char *dot = 0;
+    char *fname = p ? index_file + (p - base_name) : 0 /* nullptr */;
+    char *dot = 0 /* nullptr */;
 
     // Replace the dot with an underscore and try again.
     if (fname
-        && (dot = strchr(fname, '.')) != 0
+        && (dot = strchr(fname, '.')) != 0 /* nullptr */
         && strcmp(dot, INDEX_SUFFIX) != 0)
       *dot = '_';
     if (rename(temp_index_file, index_file) < 0)
@@ -345,7 +345,7 @@ int main(int argc, char **argv)
   if (unlink(temp_index_file) < 0)
     fatal("cannot unlink temporary index file: %1", strerror(errno));
 #endif /* not HAVE_RENAME */
-  temp_index_file = 0;
+  temp_index_file = 0 /* nullptr */;
   return failed;
 }
 
@@ -426,7 +426,7 @@ static void read_common_words_file()
     fatal("cannot open '%1': %2", common_words_file, strerror(errno));
   common_words_table = new word_list * [hash_table_size];
   for (int i = 0; i < hash_table_size; i++)
-    common_words_table[i] = 0;
+    common_words_table[i] = 0 /* nullptr */;
   int count = 0;
   int key_len = 0;
   for (;;) {
@@ -455,6 +455,7 @@ static void read_common_words_file()
   fclose(fp);
 }
 
+// TODO: boolify
 static int do_whole_file(const char *filename)
 {
   errno = 0;
@@ -496,7 +497,7 @@ static int do_file(const char *filename)
   // Need binary I/O for MS-DOS/MS-Windows, because indxbib relies on
   // byte counts to be consistent with fseek.
   FILE *fp = fopen(filename, FOPEN_RB);
-  if (fp == 0) {
+  if (fp == 0 /* nullptr */) {
     error("cannot open '%1': %2", filename, strerror(errno));
     return 0;
   }
@@ -595,7 +596,7 @@ static int do_file(const char *filename)
       }
       break;
     case PERCENT:
-      if (strchr(ignore_fields, c) != 0)
+      if (strchr(ignore_fields, c) != 0 /* nullptr */)
 	state = IGNORE;
       else if (c == '\n')
 	state = BOL;
@@ -712,7 +713,7 @@ static void init_hash_table()
 {
   hash_table = new table_entry[hash_table_size];
   for (int i = 0; i < hash_table_size; i++)
-    hash_table[i].ptr = 0;
+    hash_table[i].ptr = 0 /* nullptr */;
 }
 
 static void possibly_store_key(char *s, int len)
@@ -729,6 +730,7 @@ static void possibly_store_key(char *s, int len)
   }
 }
 
+// TODO: boolify
 static int store_key(char *s, int len)
 {
   if (len < shortest_len)
@@ -786,6 +788,7 @@ static void write_hash_table()
       li += 1;
     }
   }
+  // C++11: constexpr
   if (sizeof(table_entry) == sizeof(int))
     fwrite_or_die(hash_table, sizeof(int), hash_table_size, indxfp);
   else {
