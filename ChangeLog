@@ -1,5 +1,11 @@
 2026-12-25  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/utils/indxbib/indxbib.cpp (write_hash_table): Fix code
+	style nit.  Supply long-integer literal as function parameter
+	taking `long int` argument.
+
+2026-12-25  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/utils/indxbib/indxbib.cpp: Fix code style nits.
 	(main, do_file, store_key): Parenthesize formally complex
 	expressions.

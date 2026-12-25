@@ -801,7 +801,7 @@ static void write_hash_table()
       fwrite_or_die(&hash_table[i].count, sizeof(int), 1, indxfp);
   }
   fwrite_or_die(filenames.contents(), 1, filenames.length(), indxfp);
-  if (fseek(indxfp, 0, 0) < 0)
+  if (fseek(indxfp, 0L, 0) < 0)
     fatal("cannot seek within index file: %1", strerror(errno));
   index_header h;
   h.magic = INDEX_MAGIC;
