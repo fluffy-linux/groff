@@ -342,17 +342,21 @@ search_item *make_index_search_item(const char *filename, int fid)
   strcpy(index_filename, filename);
   strcat(index_filename, INDEX_SUFFIX);
   int fd = open(index_filename, O_RDONLY | O_BINARY);
-  if (fd < 0)
+  if (fd < 0) {
+    delete[] index_filename;
     return 0 /* nullptr */;
+  }
   index_search_item *item = new index_search_item(index_filename, fid);
   delete[] index_filename;
   if (!item->load(fd)) {
     close(fd);
     delete item;
+    delete[] index_filename;
     return 0 /* nullptr */;
   }
   else if (do_verify && !item->is_valid()) {
     delete item;
+    delete[] index_filename;
     return 0 /* nullptr */;
   }
   else {

@@ -1,3 +1,13 @@
+2026-12-25  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/libs/libbib/index.cpp (make_index_search_item): Fix memory
+	leak.  Deallocate `index_filename` heap-allocated storage on
+	error paths (when an index file cannot be opened, cannot be
+	read, or is invalid).
+
+	Continues the long process of fixing Savannah #68922.  This leak
+	dates back to groff's birth.
+
 2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	* src/utils/hpftodit/hpftodit.cpp: Fix code style nits.
