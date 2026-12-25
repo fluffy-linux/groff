@@ -1,5 +1,12 @@
 2026-12-25  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/utils/indxbib/indxbib.cpp (main, store_key): Fix code
+	style nits.  Explicitly compare variables of pointer type to ISO
+	C++98 null pointer literals, instead of punning them down to
+	Booleans.
+
+2026-12-25  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/utils/indxbib/indxbib.cpp: Fix code style nits.
 	(main, get_cwd, read_common_words_file, do_whole_file, do_file)
 	(possibly_store_key, store_key): Arrange equality comparisons to

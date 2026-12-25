@@ -235,12 +235,12 @@ int main(int argc, char **argv)
   const char *sep = &DIR_SEPS[1];
   while (*sep) {
     p1 = strrchr(base_name, *sep);
-    if (p1 && (!p || p1 > p))
+    if (p1 && (0 /* nullptr */ == p || p1 > p))
       p = p1;
     sep++;
   }
   size_t name_max;
-  if (p) {
+  if (p != 0 /* nullptr */) {
     char *dir = strsave(base_name);
     dir[p - base_name] = '\0';
     name_max = file_name_max(dir);
@@ -248,11 +248,11 @@ int main(int argc, char **argv)
   }
   else
     name_max = file_name_max(".");
-  const char *filename = p ? p + 1 : base_name;
+  const char *filename = p != 0 /* nullptr */ ? p + 1 : base_name;
   if (strlen(filename) + sizeof INDEX_SUFFIX  - 1 > name_max)
     fatal("'%1.%2' is too long for a file name", filename,
 	  INDEX_SUFFIX);
-  if (p) {
+  if (p != 0 /* nullptr */) {
     p++;
     temp_index_file = new char[p - base_name
 			       + sizeof TEMP_INDEX_TEMPLATE];
@@ -272,7 +272,7 @@ int main(int argc, char **argv)
   if (fseek(indxfp, sizeof(index_header), 0) < 0)
     fatal("cannot seek past index header: %1", strerror(errno));
   int failed = 0; // TODO: boolify
-  if (foption) {
+  if (foption != 0 /* nullptr */) {
     FILE *fp = stdin;
     if (strcmp(foption, "-") != 0) {
       errno = 0;
@@ -322,7 +322,9 @@ int main(int argc, char **argv)
 #ifdef __MSDOS__
     // RENAME could fail on plain MS-DOS filesystems because
     // INDEX_FILE is an invalid filename, e.g. it has multiple dots.
-    char *fname = p ? index_file + (p - base_name) : 0 /* nullptr */;
+    char *fname = p != 0 /* nullptr */
+		  ? index_file + (p - base_name))
+		  : 0 /* nullptr */;
     char *dot = 0 /* nullptr */;
 
     // Replace the dot with an underscore and try again.
@@ -744,8 +746,10 @@ static int store_key(char *s, const int len)
   if (is_number && !(len == 4 && '1' == s[0] && '9' == s[1]))
     return 0;
   int h = hash(s, len) % hash_table_size;
-  if (common_words_table) {
-    for (word_list *ptr = common_words_table[h]; ptr; ptr = ptr->next)
+  if (common_words_table != 0 /* nullptr */) {
+    for (word_list *ptr = common_words_table[h];
+	 ptr != 0 /* nullptr */;
+	 ptr = ptr->next)
       if (len == ptr->len && memcmp(s, ptr->str, len) == 0)
 	return 0;
   }
