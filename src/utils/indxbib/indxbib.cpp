@@ -235,7 +235,7 @@ int main(int argc, char **argv)
   const char *sep = &DIR_SEPS[1];
   while (*sep) {
     p1 = strrchr(base_name, *sep);
-    if (p1 && (0 /* nullptr */ == p || p1 > p))
+    if (p1 && ((0 /* nullptr */ == p) || (p1 > p)))
       p = p1;
     sep++;
   }
@@ -248,7 +248,7 @@ int main(int argc, char **argv)
   }
   else
     name_max = file_name_max(".");
-  const char *filename = p != 0 /* nullptr */ ? p + 1 : base_name;
+  const char *filename = (p != 0 /* nullptr */) ? (p + 1) : base_name;
   if (strlen(filename) + sizeof INDEX_SUFFIX  - 1 > name_max)
     fatal("'%1.%2' is too long for a file name", filename,
 	  INDEX_SUFFIX);
@@ -322,8 +322,8 @@ int main(int argc, char **argv)
 #ifdef __MSDOS__
     // RENAME could fail on plain MS-DOS filesystems because
     // INDEX_FILE is an invalid filename, e.g. it has multiple dots.
-    char *fname = p != 0 /* nullptr */
-		  ? index_file + (p - base_name))
+    char *fname = (p != 0 /* nullptr */)
+		  ? (index_file + (p - base_name))
 		  : 0 /* nullptr */;
     char *dot = 0 /* nullptr */;
 
@@ -546,7 +546,7 @@ static int do_file(const char *filename)
     byte_count++;
     switch (state) {
     case START:
-      if (' ' == c || '\t' == c) {
+      if ((' ' == c) || ('\t' == c)) {
 	space_count++;
 	break;
       }
@@ -743,14 +743,14 @@ static int store_key(char *s, const int len)
       is_number = 0;
       s[i] = cmlower(s[i]);
     }
-  if (is_number && !(len == 4 && '1' == s[0] && '9' == s[1]))
+  if (is_number && !((len == 4) && ('1' == s[0]) && ('9' == s[1])))
     return 0;
   int h = hash(s, len) % hash_table_size;
   if (common_words_table != 0 /* nullptr */) {
     for (word_list *ptr = common_words_table[h];
 	 ptr != 0 /* nullptr */;
 	 ptr = ptr->next)
-      if (len == ptr->len && memcmp(s, ptr->str, len) == 0)
+      if ((len == ptr->len) && memcmp(s, ptr->str, len) == 0)
 	return 0;
   }
   table_entry *pp =  hash_table + h;

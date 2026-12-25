@@ -1,5 +1,11 @@
 2026-12-25  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/utils/indxbib/indxbib.cpp: Fix code style nits.
+	(main, do_file, store_key): Parenthesize formally complex
+	expressions.
+
+2026-12-25  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/utils/indxbib/indxbib.cpp (main, store_key): Fix code
 	style nits.  Explicitly compare variables of pointer type to ISO
 	C++98 null pointer literals, instead of punning them down to
