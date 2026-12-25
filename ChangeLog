@@ -831,7 +831,7 @@
 	`REVISION` truncated at the first character that is not a
 	decimal digit.
 	* src/roff/troff/troff.am (src/roff/troff/majorminor.cpp):
-	Interpolate `REVISION_NUM`, not `REVISION` into generated file.
+	Interpolate `REVISION_NUM`, not `REVISION`, into generated file.
 
 	Fixes <https://savannah.gnu.org/bugs/?68908>.  Thanks to Dave
 	Kemper for the report and discussion.  Problem dates back to
