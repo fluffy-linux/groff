@@ -1,5 +1,11 @@
 2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/utils/hpftodit/hpftodit.cpp: Assign to (and operate on)
+	variables of unsigned integral type with unsigned integer
+	literals.
+
+2026-12-24  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/utils/hpftodit/hpftodit.cpp: Add and clarify diagnostic
 	messages.
 	(main): When given insufficient command-line arguments, say so.

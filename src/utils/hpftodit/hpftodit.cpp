@@ -190,7 +190,7 @@ struct char_info {
 };
 
 const uint16 NO_GLYPH = 0xffff;
-const uint16 NO_SYMBOL_SET = 0;
+const uint16 NO_SYMBOL_SET = 0U;
 
 struct name_list {
   char *name;
@@ -204,7 +204,7 @@ struct symbol_set {
   uint16 index[256];
 };
 
-#define SYMBOL_SET(n, c) ((n) * 32 + ((c) - 64))
+#define SYMBOL_SET(n, c) ((n) * 32U + ((c) - 64U))
 
 uint16 text_symbol_sets[] = {
   SYMBOL_SET(19, 'U'),	// Windows Latin 1 ("ANSI", code page 1252)
@@ -227,7 +227,7 @@ uint16 text_symbol_sets[] = {
   SYMBOL_SET(17, 'U'),	// PC Code Page 852
   SYMBOL_SET(12, 'U'),	// PC Code Page 850
   SYMBOL_SET(9, 'T'),	// PC Code Page 437T
-  0
+  0U
 };
 
 uint16 special_symbol_sets[] = {
@@ -237,13 +237,13 @@ uint16 special_symbol_sets[] = {
   SYMBOL_SET(13, 'J'),	// Ventura International
   SYMBOL_SET(19, 'M'),	// Symbol font
   SYMBOL_SET(579, 'L'),	// Wingdings
-  0
+  0U
 };
 
 entry tags[max_tag + 1 - min_tag];
 
 char_info *char_table;
-uint32 nchars = 0;
+uint32 nchars = 0U;
 
 unsigned int charcode_name_table_size = 0;
 name_list **charcode_name_table = NULL;
@@ -532,7 +532,7 @@ read_tags(File &f)
   f.skip(6);
   uint16 ntags = f.get_uint16();
   entry dummy;
-  for (uint16 i = 0; i < ntags; i++) {
+  for (uint16 i = 0U; i < ntags; i++) {
     uint16 tag = f.get_uint16();
     entry *p;
     if (min_tag <= tag && tag <= max_tag)
@@ -687,7 +687,7 @@ read_symbol_sets(File &f)
     uint32 off2 = f.get_uint32(); // offset to symbol set index array
 
     f.seek(off1);
-    uint16 kind = 0;		// HP-GL "Kind 1" symbol set value
+    uint16 kind = 0U;		// HP-GL "Kind 1" symbol set value
     unsigned int j;
     for (j = 0; j < off2 - off1; j++) {
       unsigned char c = f.get_byte();
@@ -821,7 +821,7 @@ read_and_output_pcltypeface(File &f)
   require_tag(typeface_tag);
   if (tag_info(typeface_tag).count > 4) {
     f.seek(tag_info(typeface_tag).value);
-    for (uint32 i = 0; i < tag_info(typeface_tag).count; i++) {
+    for (uint32 i = 0U; i < tag_info(typeface_tag).count; i++) {
       unsigned char c = f.get_byte();
       if (c == '\0')
 	break;
@@ -1304,13 +1304,13 @@ dump_symbol_sets(File &f)
   uint32 symbol_set_dir_length = tag_info(symbol_set_tag).count;
   uint32 num_symbol_sets = symbol_set_dir_length / 14;
 
-  for (uint32 i = 0; i < num_symbol_sets; i++) {
+  for (uint32 i = 0U; i < num_symbol_sets; i++) {
     f.seek(tag_info(symbol_set_tag).value + i * 14);
     (void)f.get_uint32();	  // offset to symbol set name
     uint32 off1 = f.get_uint32(); // offset to selection string
     uint32 off2 = f.get_uint32(); // offset to symbol set index array
     f.seek(off1);
-    for (uint32 j = 0; j < off2 - off1; j++) {
+    for (uint32 j = 0U; j < off2 - off1; j++) {
       unsigned char c = f.get_byte();
       if ('0' <= c && c <= '9')
 	putchar(c);
@@ -1327,7 +1327,7 @@ dump_symbols(int tfm_type)
 	 "\n"
 	 " glyph id#     symbol set  name(s)\n"
 	 "----------------------------------\n");
-  for (uint32 i = 0; i < nchars; i++) {
+  for (uint32 i = 0U; i < nchars; i++) {
     uint16 charcode = char_table[i].charcode;
     if (charcode < charcode_name_table_size
 	&& charcode_name_table[charcode]) {
