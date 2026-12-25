@@ -65,10 +65,10 @@ const int BLOCK_SIZE = ((1024 - MALLOC_OVERHEAD - sizeof(struct block *)
 			 - sizeof(int)) / sizeof(int));
 struct block {
   block *next;
-  int used;
+  int use_count;
   int v[BLOCK_SIZE];
 
-  block(block *p = 0) : next(p), used(0) { }
+  block(block *p = 0) : next(p), use_count(0) { }
 };
 
 struct block;
@@ -750,11 +750,11 @@ static int store_key(char *s, int len)
   table_entry *pp =  hash_table + h;
   if (!pp->ptr)
     pp->ptr = new block;
-  else if (pp->ptr->v[pp->ptr->used - 1] == ntags)
+  else if (pp->ptr->v[pp->ptr->use_count - 1] == ntags)
     return 1;
-  else if (pp->ptr->used >= BLOCK_SIZE)
+  else if (pp->ptr->use_count >= BLOCK_SIZE)
     pp->ptr = new block(pp->ptr);
-  pp->ptr->v[(pp->ptr->used)++] = ntags;
+  pp->ptr->v[(pp->ptr->use_count)++] = ntags;
   return 1;
 }
 
@@ -776,8 +776,8 @@ static void write_hash_table()
 	rev = tem;
       }
       while (rev) {
-	fwrite_or_die(rev->v, sizeof(int), rev->used, indxfp);
-	li += rev->used;
+	fwrite_or_die(rev->v, sizeof(int), rev->use_count, indxfp);
+	li += rev->use_count;
 	block *tem = rev;
 	rev = rev->next;
 	delete tem;

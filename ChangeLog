@@ -1,5 +1,13 @@
 2026-12-25  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/utils/indxbib/indxbib.cpp: Trivially refactor.
+	(struct block): Rename integer member `used` to `use_count` to
+	more clearly express a quantity rather than (possibly) a logical
+	predicate (Boolean value).  Update constructor definition.
+	(store_key, write_hash_table): Update accessors and mutators.
+
+2026-12-25  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/libs/libbib/index.cpp (make_index_search_item): Fix memory
 	leak.  Deallocate `index_filename` heap-allocated storage on
 	error paths (when an index file cannot be opened, cannot be
